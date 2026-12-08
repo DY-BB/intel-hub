@@ -23,6 +23,7 @@
    ```bash
    git -c http.version=HTTP/1.1 -c http.postBuffer=524288000 push origin main
    ```
+   代理偶发 502 时最多重试 3 次、每次间隔 5 秒；若报 `Invalid username or token`，直接走「凭据自举」更新令牌，不要重试旧令牌。
 
 > 云端沙箱无法访问本机文件，除上述令牌文件外**不要引用仓库之外的任何本地路径**。
 > 技能 `intel-hub-daily` 在云端不存在，本文件就是它的等价物，不要在提示词里调用该技能。
