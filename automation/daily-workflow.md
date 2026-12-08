@@ -11,13 +11,22 @@
 
 本任务在**云端沙箱**中执行，每次运行都是全新环境，因此必须按顺序自举：
 
-1. `git clone` 仓库到 `/workspace/intel-hub`（已存在则 `git pull --rebase origin main`）
-2. 配置提交身份：`git config user.name` / `git config user.email`
+1. **凭据自举（先做）**：GitHub 令牌存放在 `/workspace/.intel-hub-token`（权限 600，唯一允许引用的仓库外路径，**严禁提交进仓库**）。执行：
+   ```bash
+   bash /workspace/intel-hub/automation/bootstrap-token.sh
+   ```
+   仓库不存在时先取脚本：`curl -fsSL https://raw.githubusercontent.com/DY-BB/intel-hub/main/automation/bootstrap-token.sh -o /tmp/bootstrap-token.sh && bash /tmp/bootstrap-token.sh`。
+   脚本会先验证令牌有效性，再自动 clone 或 `pull --rebase`。若提示令牌无效，停止并更新令牌文件，不要用失效令牌重试。
+2. 配置提交身份：`git config user.name "intel-hub-bot"` / `git config user.email "bot@intel-hub.local"`
 3. 读取本文件，按下方**第一 ~ 五节**执行
-4. 校验 `data.js` 语法后再 `git push origin main`
+4. 校验 `data.js` 语法后再推送：
+   ```bash
+   git -c http.version=HTTP/1.1 -c http.postBuffer=524288000 push origin main
+   ```
 
-> 云端沙箱无法访问本机文件，**不要引用仓库之外的任何本地路径**。
+> 云端沙箱无法访问本机文件，除上述令牌文件外**不要引用仓库之外的任何本地路径**。
 > 技能 `intel-hub-daily` 在云端不存在，本文件就是它的等价物，不要在提示词里调用该技能。
+> 定时任务提示词中的 clone 地址若仍写死旧令牌，须同步替换为新令牌，或在全局 git 配置里加 `insteadOf` 重写规则。
 
 ---
 
@@ -168,6 +177,7 @@ const d=ctx.window.allDailyData,w=ctx.window.WATCHLIST_DEFAULTS;
 |---|---|
 | `GnuTLS recv error (-110)` / `port 443 超时` | 确认 `/etc/hosts` 含 `20.27.177.113 github.com`；等待后重试（多为瞬时黑洞） |
 | `git push` HTTP/2 中断 | 加 `-c http.version=HTTP/1.1 -c http.postBuffer=524288000` |
-| git 协议完全不通 | 走 GitHub REST API 提交 `data.js` |
+| `remote: Invalid username or token` / API `401 Bad credentials` | 令牌失效：更新 `/workspace/.intel-hub-token`，再跑 `automation/bootstrap-token.sh`；不要重试旧令牌 |
+| git 协议完全不通 | 走 GitHub REST API 提交 `data.js`（同样使用 `/workspace/.intel-hub-token` 中的令牌） |
 | `JSON.parse` 报错 | 99% 是追加数组时前一元素末尾缺逗号，检查插入点 |
 | 线上未生效 | `sleep 30` 后比对 md5，GitHub Pages 有部署延迟 |
