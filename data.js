@@ -29742,7 +29742,937 @@ window.allDailyData = [
             "notes": "事件日 2026-12-17（Matterport 博客文章，datePublished 2026-12-17）。单一来源（官方博客页面标题与章节结构）；正文只取到小节标题，价格、客户案例等量化信息未披露。按「弱」入档。"
           }
         ]
+      },
+  {
+    "report_id": "daily-2026-12-20",
+    "window_start": "2026-12-19T08:00:00+08:00",
+    "window_end": "2026-12-20T08:00:00+08:00",
+    "generated_at": "2026-12-20T21:00:00+08:00",
+    "summary": {
+      "window_takeaway": "12-19（周六）的产业主角是两支具身「国家队」的同周对位：北京人形 12-19 发布量产级轮式人形天轶 3.0（单臂最高负荷 11 kg / 作业覆盖 2 米 / MTBF 千小时级）+ Pelican-VL 3.0 + TG-WGI + Pelican-Unify 2.0 + 5 年 30 亿元共生计划，地平线 12-18 则以 HoloWorld 开源框架把 LoFT、HoloMotion-2、HoloBrain-0.5、HWM-0、HoloAgent-1 打包；同窗口内经办理的两篇论文（TTT-Drive 用测试时场景记忆做 16 秒长时序前馈重建、WorldAtlas 用统一协议评测 44 个世界模型）与魔芯 MoWorld-1.5 技术报告共同指向同一个瓶颈——「长时空间记忆」与「显式几何输出」。",
+      "direction": "世界模型与具身智能的竞争从「模型能不能生成」转向「世界能不能被记住、几何能不能被量测」：TTT-Drive 用线性增长的快权重场景记忆把 16 秒 96 视角驾驶视频拉进单卡 A100，16 秒全图 PSNR 24.63 dB、8 秒较 DGGT 快 5.9 倍、显存降 35.4%；WorldAtlas 在 5,000 条规格、44 个模型上发现 19 个同时评 30 秒与 60 秒的模型里 18 个动作准确率下降；魔芯 MoWorld-1.5 改走「重建原生」路线输出带外点修正的 3D 高斯（对 Marble NIQE 5.820 vs 7.065、MUSIQ 36.933 vs 29.715）；苹果 FLiTo 则把单图到 3D 压到 1 步（B200 0.2 秒 / M5 Max 3.2 秒，模型卡口径）。硬件与生态侧：北京人形以「为干活而生」的本体指标 + 30 亿元补贴聚拢开发者与场景方，地平线用 HoloWorld 开源框架 + 征程 7P（2027 上市）同时押注智驾与机器人。",
+      "academic_vs_industry": "学术与产业同向但节奏错位：学术侧（TTT-Drive、WorldAtlas、InfraGen、PAGE、Learn from Color）在攻「长时序记忆、统一评测、跨传感器监督、米制锚定」这些基础问题；产业侧（北京人形天轶 3.0、地平线 HoloWorld、魔芯 MoWorld-1.5、先临 ShiningSpace、苹果 FLiTo）已把世界模型/3D 生成做成可交付的本体、平台、权重与免费工具。值得注意的是，学界刚用 WorldAtlas 揭示多数模型 30→60 秒记忆退化，而产业发布会上的世界模型（Pelican-Unify 2.0、HWM-0）更多在讲榜单与参数——评测口径与产品承诺之间的差距，是接下来一个季度最值得盯的张力。",
+      "remember_one_thing": "值得记住：北京人形天轶 3.0 的「平均无故障工作时间千小时级」与地平线 HoloWorld 的「开源框架 + 8bit 稠密算力统一口径」，代表具身智能竞争开始从「秀肌肉」转向「可验收的可靠性与可复用的工具链」；而在最底层的技术侧，TTT-Drive 的 24.63 dB @16 秒与 WorldAtlas 的 18/19 退化说明——世界模型的下一道门槛不是画质，是记住多久。"
+    },
+    "items": [
+      {
+        "item_id": "2026-12-20-A-001",
+        "category": "Business",
+        "title": "北京人形发布量产级轮式人形机器人天轶 3.0：单臂最高负载 11 kg、作业覆盖 2 米、平均无故障工作时间千小时级；同步发布 Pelican-VL 3.0、TG-WGI、Pelican-Unify 2.0 三项模型与 5 年 30 亿元「共生计划」",
+        "one_line_judgment": "具身智能国家队把竞争从「演示动作」拉回「连续干活」：天轶 3.0 用 MTBF 千小时级、11 kg 负载这类可验收的工业指标定义本体，并用 TG-WGI 登顶英伟达 RoboLab 榜单的成绩为「大小脑分层 + 世界模型」双技术路线背书；30 亿元生态计划本质是把数据与真机场景的获取成本外部化。",
+        "ai_summary": "大白话：北京人形（国家队背景的人形机器人创新中心）发布了一款给工厂、仓库、电力巡检用的轮式人形机器人「天轶 3.0」，卖点不是跑跳翻跟头，而是能连续干活：一只手臂最多拿 11 公斤，够得着 2 米高的范围，平均故障间隔按「千小时」算。同时发了三个 AI 模型：一个能看懂物理世界的视觉语言模型 Pelican-VL 3.0、一个控制全身动作的通用智能系统 TG-WGI、一个世界模型 Pelican-Unify 2.0。还宣布未来 5 年拿出价值 30 亿元的资源（机器人本体、算力、奖金、项目补贴）扶持高校、企业和开发者。",
+        "detailed_info": "据新浪科技、IT之家、快科技、新智元 12-19 报道：12 月 19 日，以「万物·生」为主题的北京人形全球生态伙伴大会暨品牌焕新发布在北京北人亦创国际会展中心开幕。会上发布量产级通用轮式人形机器人天轶 3.0，定位「为干活而生」，面向工业制造、物流仓储、电力运检、科研实验等场景。\n\n天轶 3.0 核心技术指标：单臂最高负载 11 kg，全空间作业覆盖 2 米，平均无故障工作时间（MTBF）千小时级；配套开箱即用的「开物」工具链与自主标定方案，定位为可规模化交付的产业级本体而非单次展示样机。\n\n模型三件套由 CTO 唐剑发布：Pelican-VL 3.0 为百 B 级参数的原生物理感知多模态视觉语言模型；TG-WGI 为全身通用智能（Whole-Body General Intelligence），采用「基础模型 TG-WGI-0 + 真机强化 TG-WGI-R3L + 自进化 TG-WGI-RSI」三层闭环；Pelican-Unify 2.0 为世界模型路线（WFM/WAM）核心，称动用 50 万小时多源数据、分三阶段递进训练。唐剑判断未来将长期是「大小脑分层架构（VLM+VLA）」与「世界模型（WFM/WAM）」双技术路线并行。\n\n生态计划：CEO 熊友军发布「共生计划」，5 年投入 30 亿元生态资源，含千台本体学术共创、10 万 GPU 小时算力扶持、千万元级场景悬赏与课题奖励、亿元标杆项目扶持、开发者课程；并发布「冠军之约」2027 马拉松联队招募（企业伙伴 2–3 席、高校伙伴 3–5 席、开发者伙伴 1–2 席）。",
+        "ai_comment": "第一，本条的硬信息是本体指标（11 kg / 2 米 / MTBF 千小时级）而不是模型分数：MTBF 是工业客户写进验收合同的量，但「千小时级」是区间表述，未给具体数值与测试工况，建议对照后续订单或第三方检测报告（此前 12-19-A-001 九部门指南已把「平均无故障时间」一类指标列为人形机器人关键标准方向）。\n\n第二，模型口径均为公司自测或内部评测：TG-WGI「综合成功率 61.0% 登顶英伟达 RoboLab 机器人基础模型（RFMs）榜单、第二名落后 6.4%」取自新智元转载的发布会口径，新智元 12-19 17:42 发布；Pelican-VL 3.0「世界模型沙盒泛化评测成功率 41.7%→83.3%」为「世界模型沙盒」内部评测；「内部多模态 Agent 评测 57.4% 对 GPT-6.2 Astra 54.1%」对比对象是通用大模型、不是同类 VLA，不能直接等价为操作能力更强。\n\n第三，「5 年 30 亿元」是资源承诺而非现金：含本体、GPU 小时、悬赏与项目补贴的折算口径，需盯实际到账与首批入选团队名单；同期地平线 HoloWorld（12-18 技术生态大会）也在以开源框架聚拢具身生态，两家的补贴对象高度重叠，真正稀缺的是能沉淀真实操作数据的场景方。该盯：天轶 3.0 首批工业客户与交付量；TG-WGI 是否在 RoboLab 公开榜可复核。",
+        "key_facts": [
+          {
+            "metric": "天轶 3.0 单臂最高负载",
+            "value": "11 kg",
+            "baseline": "—",
+            "condition": "北京人形发布口径（新浪科技、IT之家、快科技）"
+          },
+          {
+            "metric": "全空间作业覆盖范围",
+            "value": "2 米",
+            "baseline": "—",
+            "condition": "同上，面向不同高度取放、搬运及操作"
+          },
+          {
+            "metric": "平均无故障工作时间（MTBF）",
+            "value": "千小时级",
+            "baseline": "—",
+            "condition": "未给具体数值与工况"
+          },
+          {
+            "metric": "共生计划投入",
+            "value": "5 年 30 亿元生态资源；千台本体学术共创、10 万 GPU 小时、千万元级场景悬赏",
+            "baseline": "—",
+            "condition": "CEO 熊友军发布；折算口径含本体与算力"
+          },
+          {
+            "metric": "TG-WGI 榜首领先幅度",
+            "value": "综合成功率 61.0%，第二名落后 6.4%",
+            "baseline": "英伟达 RoboLab（RFMs）榜单第二名",
+            "condition": "公司/发布会口径，未经独立复核"
+          }
+        ],
+        "position_relation": "词库外新主体，本条同步把「北京人形机器人创新中心（X-Humanoid）」加入 WATCHLIST_DEFAULTS。与词库内地平线（w-com-horizon）构成直接对照：地平线 12-18 发布 HoloWorld 开源模型框架（含 HoloBrain-0.5 通用操作模型、HWM-0 具身世界基座），北京人形同周拿本体 + TG-WGI + Pelican-Unify 2.0 双路线迎战。对应 2026-12-19-A-001（工信部等九部门《国家人形机器人产业标准体系建设指南（2026版）》）当天处同一政策窗口；与词库内优必选 Walker S3（2026-11-30-A-001）同为工业人形本体迭代，与词库外「北京具身行动方案」（2026-11-20-B-004）同属北京具身政策—企业联动。",
+        "signal_strength": "强",
+        "tags": [
+          "北京人形",
+          "X-Humanoid",
+          "天轶 3.0",
+          "轮式人形机器人",
+          "Pelican-VL 3.0",
+          "TG-WGI",
+          "Pelican-Unify 2.0",
+          "具身智能",
+          "RoboLab",
+          "共生计划"
+        ],
+        "terms": [
+          {
+            "term": "全身通用智能（TG-WGI，Whole-Body General Intelligence）",
+            "definition_mechanism": "把全身各关节的协调控制当作一个统一的基础模型来训练：先用基础模型学全身协同，再用真机强化学习修正精细容错，最后把外部大模型的任务理解与纠错经验离线「内化」进自身参数，上线后不依赖云端实时指导",
+            "definition_contrast": "与「大脑 VLM 负责拆解任务、小脑 VLA 只负责执行某一项技能」的分层方案相比，它试图直接覆盖多类全身性连续作业（例如带电作业的开柜门、旋钮、空开、插钥匙等）；与纯世界模型路线相比，它是策略模型而非可交互的仿真世界"
+          },
+          {
+            "term": "WFM / WAM（世界基础模型 / 世界-动作模型）",
+            "definition_mechanism": "从大规模视频数据学物理规律并预测行动之后的世界状态，再据此推演或规划动作；与从「真实机器人语言—动作」数据中模仿学习不同，它能利用未标注的人类第一视角数据",
+            "definition_contrast": "与 VLA（视觉语言动作模型）相比，VLA 擅长结构化场景的专用技能，WFM/WAM 被寄望于非结构化商业、家庭场景的泛化技能；两者分属北京人形「双技术路线并行」判断"
+          },
+          {
+            "term": "平均无故障工作时间（MTBF）",
+            "definition_mechanism": "在统计时段内已测得的累计正常运行时间除以故障次数，是工业设备可靠性的常用指标；数值越高代表设备进入产线后越少停机",
+            "definition_contrast": "与「演示时单次连续运行时长」不同，MTBF 是跨多台、长周期的统计量，必须配测试工况与样本量才有可比性"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://finance.sina.com.cn/tech/shenji/2026-12-19/doc-inkerrvq5561515.shtml",
+            "type": "news"
+          },
+          {
+            "url": "https://tech.sina.cn/2026-12-19/detail-inkespas9545313.d.html",
+            "type": "news"
+          },
+          {
+            "url": "https://finance.sina.com.cn/tech/roll/2026-12-20/doc-inkesxre0070048.shtml",
+            "type": "news"
+          },
+          {
+            "url": "https://www.163.com/dy/article/LEHF9HJO0511ABV6.html",
+            "type": "news"
+          }
+        ],
+        "date": "2026-12-19",
+        "notes": "事件日 2026-12-19（北京人形全球生态伙伴大会，北京），处于 2026-12-20 报告日窗口（12-19 08:00~12-20 08:00）内。新浪科技 12-19 11:47 发稿、IT之家 12-19、快科技 12-19、新智元 12-19 17:42（网易转载）。口径说明：TG-WGI 罗布乐 61.0% / 领先 6.4%、Pelican-VL 3.0 沙盒 41.7%→83.3% 与内部 Agent 评测 57.4%、Pelican-Unify 2.0「五大权威榜单登顶」均取自公司发布/新智元转载口径，本站在 RoboLab 榜单官网未独立核验；天轶 3.0 MTBF「千小时级」为公司口径未披露具体值。另：北京人形 XR-1 开源 / RoboMIND 2.0 / ArtVIP 经核为 2025-12-18 旧事，不在本窗口，不相干。"
+      },
+      {
+        "item_id": "2026-12-20-A-002",
+        "category": "Research",
+        "title": "浙大 CAD&CG 沈春华团队联合莫纳什、南洋理工提出 TTT-Drive：用测试时训练的场景记忆替代全局时空注意力，nuScenes 16 秒（96 视角）前馈重建全图 PSNR 24.63 dB、8 秒下比 DGGT 快 5.9 倍、峰值显存降 35.4%",
+        "one_line_judgment": "前馈式 4D 重建一直卡在「序列一长就爆显存、车一开就拖尾」；TTT-Drive 把跨时间步的全局注意力换成一层线性增长的测试时快权重记忆，让 16 秒多相机驾驶视频能在单卡上一次性前馈出动态高斯场景，把自动驾驶世界模型的数据管线从「逐场景跑 hours 优化」推向「在线推理」。",
+        "ai_summary": "大白话：自动驾驶想用 AI 直接「看视频瞬间拼出三维街景」，但过去的模型像让学生同时看几十张图找对应点，图一多内存就炸，路上的车还会糊成影子。浙大等团队想了个办法：同一时刻三个摄像头拍到的画面先局部互相校对，然后把结果记进一个随视频变长只按线性增加的笔记本（测试时训练的快权重记忆），旧画面不必反复参与两两比较；对移动的车，再用很简单的「速度 + 位置框」让它跟着时间平移，而不用学整条轨迹。结果是一段 16 秒（96 个视角）的城市道路视频，在一张 A100 显卡上就能完成重建，画面质量比能跑下来的对手高 5.65 dB 以上，而且只在 nuScenes 训练、不微调就搬到 Waymo 还打赢了在 Waymo 训练的模型。",
+        "detailed_info": "据机器之心 12-19 报道（网易转载 21:47）以及项目主页、arXiv:2612.04347（v1 提交 2026-12-02，12-19 更新版本；arXiv 收录标题 TTT-Drive: Test-Time Scene Memory for Feed-Forward Dynamic Urban Reconstruction，8 位作者）。浙江大学 CAD&CG 全国重点实验室沈春华团队联合莫纳什大学与南洋理工大学推出 TTT-Drive，首次把测试时训练（TTT）快速权重记忆与时空解耦架构用于多相机动态驾驶重建。\n\n技术要点：①帧内局部多视角交互——同一时间步（如三路前视相机）先用一层轻量残差自注意力交换信息，彻底取消跨时间步的注意力矩阵；②全局 TTT 快速权重场景记忆——各时间步融合后的特征按时间拼接为写入流，单次可微前向扫描中更新场景专属 Fast Weights，经 5 步 Newton-Schulz 归一化约束，复杂度随时间步线性增长，查询只读不写并解码出像素对齐的 3D 高斯原语；③轻量动态感知高斯建模——每个动态实例只需跨帧跟踪 ID、粗粒度支撑框与平移速度，支持标注线索（GT Cues）与纯视觉估计线索（YOLO11x 检测 + 双向 RAFT 光流），渲染目标时刻只保留最近 2 个时间步的动态高斯按速度平移。\n\n实验结果（单卡 A100 80GB，nuScenes 三路前视相机、288×512）：STORM 4 秒 OOM，DepthSplat / MVSplat 8 秒 OOM，AnySplat 16 秒 OOM；tttLRM 在 16 秒下 PSNR 跌破 10 dB。TTT-Drive 在 16 秒（96 视角）下全图 PSNR 24.63 dB（GT Cues）/ 24.13 dB（Estimated Cues），唯一未 OOM 的驾驶基线 DGGT 18.98 dB，动态 PSNR 20.30 dB，2 秒→16 秒全图仅降 1.81 dB（tttLRM 降 7.36 dB）。\n\n效率与泛化：8 秒（48 视角）下 TTT-Drive（GT Cues）单视角 20.6 毫秒、峰值显存 25.0 GB，较 DGGT（120.7 毫秒、38.7 GB）加速 5.9 倍、显存降 35.4%；含 YOLO11x 与 RAFT 全流程的 Estimated Cues 为 37.9 毫秒，仍快 3.2 倍。Waymo 零样本 25.87 dB 全图 / 20.65 dB 动态，反超同域训练的 STORM（23.16 / 20.47）；Argoverse 2 零样本 23.26 / 20.84 dB。消融：去场景记忆全图 PSNR 降 3.50 dB，去动态建模全图 LPIPS 升至 0.314，去动态监督动态 PSNR 降至 19.70 dB。代码在 GitHub（aim-uofa/TTT-Drive）与项目页公开。",
+        "ai_comment": "第一，归因与口径：论文 v1 已于 12-02 上 arXiv，但 12-19 才由机器之心发布中文解读（Project 与 GitHub 12-01/12-03 就已建），本条按「报道日」归入本窗口，事件日写 12-19；若按论文首发日该归 12-02 报告日，尚未回头补。全部主要数字（24.63、24.13、20.30、5.9×、35.4%、37.9 ms、3.2×）为机器之心报道与论文摘要/表格吻合，但本站未逐表核 PDF，且「37.9 ms 仍快 3.2 倍」用含 YOLO11x+RAFT 的流程对比 DGGT 纯模型推理，对比条件不对等，不能当纯 backbone 加速。\n\n第二，「5.9 倍」只在 8 秒设定下成立，16 秒更多是「别人 OOM 它还活着」；且 16 秒的 24.63 dB 是 GT Cues、纯视觉为 24.13 dB。评估分辨率 288×512、只用三路前视，离量产级 7 路环视、高分辨率还有距离；Limitations（小目标/遮挡、恒速平移假设、无旋转形变）由机器之心文末未展开。\n\n第三，与同日/本周的 WorldAtlas（12-17 批次）指出 30s→60s 多数模型 action accuracy 下降相反：两者都建议「记忆」是长时序世界模型的关键瓶颈，但 TTT-Drive 把记忆做进注意力结构、WorldAtlas 把它们当评测对象。该盯：字节/华为/地平线 HWM-0 一类驾驶世界模型是否引入 TTT 式记忆；nuScenes 车端 7 路全景的实测显存；代码在 8 秒以外时长是否可复现。",
+        "key_facts": [
+          {
+            "metric": "nuScenes 16 秒（96 视角）全图 PSNR",
+            "value": "24.63 dB（GT Cues）/ 24.13 dB（Estimated Cues）",
+            "baseline": "DGGT 18.98 dB（唯一未 OOM 的驾驶基线）；tttLRM 9.11 dB",
+            "condition": "单卡 A100 80GB，三路前视相机，288×512 输入，每 0.5 秒采样"
+          },
+          {
+            "metric": "8 秒（48 视角）推理速度与显存",
+            "value": "单视角 20.6 毫秒、峰值显存 25.0 GB",
+            "baseline": "DGGT 120.7 毫秒、38.7 GB；加速 5.9×、显存降 35.4%",
+            "condition": "GT Cues 口径；含 YOLO11x+RAFT 全流程为 37.9 毫秒（3.2×）"
+          },
+          {
+            "metric": "零样本跨数据集（Waymo / Argoverse 2）",
+            "value": "Waymo 全图 25.87 dB / 动态 20.65 dB；Argoverse 2 23.26 / 20.84 dB",
+            "baseline": "Waymo 同域训练的 STORM 23.16 / 20.47 dB",
+            "condition": "仅在 nuScenes 训练，零微调，Estimated Cues"
+          },
+          {
+            "metric": "2 秒 → 16 秒全图 PSNR 保持",
+            "value": "仅降 1.81 dB",
+            "baseline": "tttLRM 降 7.36 dB",
+            "condition": "nuScenes，真实运动线索"
+          },
+          {
+            "metric": "消融（16 秒）",
+            "value": "去场景记忆 −3.50 dB；去动态建模 LPIPS 0.314；去动态监督动态 PSNR 19.70 dB",
+            "baseline": "完整模型 24.63 dB / 20.30 dB",
+            "condition": "论文表 6 消融，机器之心转述"
+          }
+        ],
+        "position_relation": "词库外（学术条目，浙大 CAD&CG 沈春华团队；未新增词库主体）。与本站前收的「前馈式 4D 驾驶重建」主线直接对接：Lyte AI 的 Real2Sim（2026-12-11-B-001，FMCW 激光雷达 4D）、KAIST/ETH/索尼 ReMemSplat（2026-12-12-A-001，流式 3DGS 双记忆）——三条都指向「长序列流式重建要记忆机制」。与 2026-12-06-B-002 EvoGauss、VGGT-Ω/STORM/DGGT 等前馈几何模型形成「精度 vs 长时序成本」的对照；与词库内小米汽车（Xiaomi Auto World Model 2.0，2026-11-28-A-002）、地平线 HWM-0（2026-12-10-B-002）以及高德 ABot-World（2026-12-19-B-005）、魔芯 MoWorld（2026-12-19-B-006）分处「学术动力学前馈」与「世界模型交互生成」两侧。",
+        "signal_strength": "中",
+        "tags": [
+          "TTT-Drive",
+          "测试时训练",
+          "前馈式重建",
+          "4D 重建",
+          "动态高斯",
+          "nuScenes",
+          "Waymo",
+          "零样本",
+          "浙大",
+          "自动驾驶仿真"
+        ],
+        "terms": [
+          {
+            "term": "测试时训练（TTT，Test-Time Training）快速权重记忆",
+            "definition_mechanism": "模型主干权重不改，只在推理时把当前视频流的特征写入一组「快权重」状态（每个 TTT 层由门控预测器按源特征生成，写入量做 Newton-Schulz 归一化约束），状态既是记忆也是模型对当前场景的适配",
+            "definition_contrast": "与 Transformer 里永久保存 KV 的注意力缓存相比，写入成本随时间步线性增长、不形成跨帧两两注意力；与测试时优化（每题单独梯度下降）相比，它是单次可微前向扫描，无需循环迭代"
+          },
+          {
+            "term": "前馈式动态重建（feed-forward dynamic reconstruction）",
+            "definition_mechanism": "给定一组无位姿图像，模型一次性前向输出相机位姿、深度与 3D 高斯（或点），不需要对每个场景做梯度优化",
+            "definition_contrast": "与 NeRF / 动态 3DGS 的逐场景优化相比快几个数量级、可在线部署，但受限于训练分布与输入分辨率，动态物体上容易拖尾/重影——TTT-Drive 要解决的就是后一项"
+          },
+          {
+            "term": "动态不透明度下界损失 / 最近邻动态高斯传播",
+            "definition_mechanism": "渲染目标时刻时，动态实例只保留距该时刻全局最近的 2 个源时间步的高斯，按平移速度 μ(t)=μ(τ)+v(t−τ) 平移、外观与尺度不变；训练时对动态不透明度设下限，防止稀疏正则把数量很少的动态高斯删掉",
+            "definition_contrast": "与需要显式轨迹/3D 语义分割的训练方式相比，它只要求轨迹 ID + 支撑框 + 一个平移速度，不需要精细网格；代价是无法表现旋转与形变"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://arxiv.org/abs/2612.04347",
+            "type": "paper"
+          },
+          {
+            "url": "https://aim-uofa.github.io/TTT-Drive/",
+            "type": "project"
+          },
+          {
+            "url": "https://www.163.com/dy/article/LEHTA9530511AQHO.html",
+            "type": "news"
+          }
+        ],
+        "date": "2026-12-19",
+        "notes": "事件日以机器之心 12-19 21:47 中文报道计（网易转载；微信公众号同稿）；论文 v1 arXiv 2612.04347 提交于 2026-12-02 18:58Z（北京时间 12-03 凌晨）、12-19 更新版本，GitHub aim-uofa/TTT-Drive 12-01 创建、12-03 推送。若按论文首发日应归 12-02 报告日，本站此前未收，按「报道日」归档到 12-20 报告日并在此注明。全部数字取自机器之心报道、arXiv 摘要及项目页；未逐张表核对 PDF。另：中文媒体称「跨数据集全面领跑」，但只跑了 2 秒最短档、跨数据集仅与两家对比，口径已在 key_facts 标注。"
+      },
+      {
+        "item_id": "2026-12-20-B-001",
+        "category": "Dataset",
+        "title": "WorldAtlas 统一世界生成基准：5,000 条核心图像条件世界规格、960 条时长相关记忆输入、4,961 段评测方参考视频，对 44 个模型/变体做 113 次榜单运行，同时跑 30 秒与 60 秒的 19 个模型里 18 个动作准确率下降",
+        "one_line_judgment": "世界模型榜单长期各说各话（视频、3D、4D、交互模型用不同任务和指标），WorldAtlas 用一套「下一状态」协议把不同接口统一成视频评测，第一次让「世界能不能记住 60 秒前的样子」变成可比较的分数；18/19 个模型记忆随时间变长而退化，是给「长时世界一致性」泼的一盆冷水。",
+        "ai_summary": "大白话：以前比较「AI 生成的世界」像拿不同考试的成绩单比高低——有人考作文、有人考数学、有人交出来的是视频、有人交出来的是 3D 文件。WorldAtlas 是研究团队建的一张大考卷：5,000 道题（都是「给一张图，生成一个能走进去、会变的世界」），让 44 个模型都按同一套规矩答卷，再把输出统统转成视频打分；还专门考了「给你一段长视频后你还记不记得场景」，结果 19 个同时考 30 秒和 60 秒的模型里，有 18 个到了 60 秒动作准确率反而掉了。",
+        "detailed_info": "据 arXiv:2612.29238v1（2026-12-17T17:43:42Z 提交，cs.CV，17 位作者，首作者 Juanxi Tian；摘要仅取到正文前半，以下数字均出自 arXiv 摘要或摘要页）。WorldAtlas 定位为「面向世界智能的统一大规模世界生成基准」：世界生成的目标是合成在视角与时间上保持状态、按物理规律演化并能响应相机/动作控制的持久世界，但视频合成、相机条件视频生成、显式 3D/4D 生成与交互世界模型各自使用不同任务、接口与指标，难以判断视觉质量是否反映一个「一致的世界」。\n\nWorldAtlas 的规模：5,000 条核心的图像条件世界规格（world specifications）、960 条与时长相关的记忆输入、4,961 段评测方参考视频。方法上定义了一套共享的「下一状态」协议，把每条规格映射到模型的原生接口，记录模型不支持的控件，并把所有输出都转成视频来做能力级比较。评测维度覆盖生成质量、时空一致性、物理与动作跟随等。摘要截取到「WorldAtlas measures generative quality, spatiotemporal consistency, physica…」为止，完整指标清单与总分榜本次未读到。\n\n关键发现（来自摘要页/项目页检索摘要）：覆盖 44 个模型或变体、累计完成 113 次榜单运行（leaderboard runs）；在 19 个同时在 30 秒和 60 秒评测的模型中，18 个的 strict action accuracy（严格动作准确率）下降，17 个的 rendering recovery（渲染恢复）下降——即时间拉长后「记住初始状态并按动作回应」变差。",
+        "ai_comment": "第一，口径需注意：本条只取到 arXiv 摘要页的摘要前段与检索到的摘要片段（5,000/960/4,961/44/113/19→18/17 均出自摘要/摘要页），具体每个模型的分数、指标定义与 leaderboard 页未在沙箱内逐项打开，入库按「摘要级」信心标注；四舍五入或排版误差可能导致「960」「4,961」的字面微差，以 arXiv 原文为准。\n\n第二，为什么值得收：「世界模型评测」本身正在成为一条独立赛道。同日窗口内还有 2026-12-19-B-006（TriWorldBench 三视角榜）、2026-12-19-B-005（高德 ABot-World Studio 官方演示）、WorldAtlas（12-17 批次提交）和 TTT-Drive（A-002，用论文层面证明「记忆」是关键瓶颈）——两条证据链（榜单退化 + 论文方法）同时指向「长时记忆」是当前世界模型最薄弱的一项。\n\n第三，WorldAtlas 团队为「OpenEnvision 团队」（17 位作者，具体机构本次未逐一核对），属学术/混合团队而非单一厂商；对厂商自报榜单（如魔芯 73.89 第一、北京人形 Pelican-Unify 2.0「五大权威榜单第一」）是外部校准筹码。该盯：WorldAtlas 官网 leaderboard 中各家（世界模型、3D/4D 生成）的排名与 60 秒记忆项表现；是否有厂商公开回应 18/19 退化。",
+        "key_facts": [
+          {
+            "metric": "基准规模",
+            "value": "5,000 条核心图像条件世界规格；960 条时长相关记忆输入；4,961 段评测方参考视频",
+            "baseline": "此前世界模型评测各用各的任务、接口与指标",
+            "condition": "arXiv:2612.29238v1 摘要"
+          },
+          {
+            "metric": "受评模型与运行次数",
+            "value": "44 个模型/变体，113 次榜单运行",
+            "baseline": "—",
+            "condition": "同上"
+          },
+          {
+            "metric": "长时记忆退化",
+            "value": "19 个同评 30 秒与 60 秒的模型中，18 个 strict action accuracy 下降、17 个 rendering recovery 下降",
+            "baseline": "30 秒设定下的各自成绩",
+            "condition": "同上；具体模型名未取到"
+          },
+          {
+            "metric": "统一评测协议",
+            "value": "「下一状态」协议：每条规格映射到模型原生接口，记录不支持的控件，所有输出统一转成视频",
+            "baseline": "视频/3D/4D/交互模型原文无法跨范式比较",
+            "condition": "论文方法口径"
+          }
+        ],
+        "position_relation": "词库外（学术/基准团队）。与 2026-12-19-B-006（魔芯 MoWorld 登顶 TriWorldBench 三视角榜，73.89 第一）、2026-12-19-B-005（高德 ABot-World Studio）构成「第三方基准 vs 厂商产品」关系；与 2026-12-12-B-002（PanDWM 全景扩散世界模型）同属世界模型评测对象；与本站 A-002（TTT-Drive 测试时场景记忆）是同一痛点（长时记忆）的评测侧与方法侧证据。与 2026-12-19-A-001 工信部指南中 BD 世界模型标准条目呼应——标准与基准都在收紧「世界是否持久一致」这一口径。",
+        "signal_strength": "中",
+        "tags": [
+          "WorldAtlas",
+          "世界模型",
+          "基准",
+          "长时记忆",
+          "动作准确率",
+          "时空一致性",
+          "arXiv",
+          "评测"
+        ],
+        "terms": [
+          {
+            "term": "世界规格（world specification）/ 下一状态协议",
+            "definition_mechanism": "每条基准以「初始图像 + 一组动作/相机控件 + 时长」定义任务，模型按自己原生接口生成后续状态（视频或可渲染场景），评测方把输出视作视频并按共享协议逐帧打分",
+            "definition_contrast": "与「文生视频 FVD 榜单」相比，它考的是给定初始世界后能否按动作持久演化；与「3D 生成 FID 榜单」相比，它不强求网格/高斯格式，只为跨范式可比"
+          },
+          {
+            "term": "strict action accuracy / rendering recovery",
+            "definition_mechanism": "前者衡量模型输出是否严格按指令动作发生（例如向左转、推门是否如期发生）；后者衡量在经历较长生成后首个观察是否仍能被渲染恢复回场景，反映「记住」初始与中间状态的能力",
+            "definition_contrast": "与单帧 FID/CLIP 相似度相比，它们衡量的是「动作服从性」与「时间窗内的记忆」，长时长下更容易暴露退化"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://arxiv.org/abs/2612.29238",
+            "type": "paper"
+          }
+        ],
+        "date": "2026-12-17",
+        "notes": "事件日 2026-12-17（arXiv:2612.29238v1 提交时间 2026-12-17T17:43Z，属 12-18 报告日窗口）；收入 12-20 报告日是因为本站 12-18/12-19 两期尚未收录该批次（12-17T18:59Z 批次）论文，按「补录」性质排在 B 类。摘要仅读到前半段：5,000/960/4,961/44/113/19→18/17 等均来自摘要；团队称 OpenEnvision 团队与具体作者名单以 arXiv 页面为准；完整指标与 leaderboard 未打开。"
+      },
+      {
+        "item_id": "2026-12-20-B-002",
+        "category": "Research",
+        "title": "苹果研究开源 FLiTo 单步图像到 3D 生成：1 步把单张图变成带视角相关外观的 3D 高斯与网格，相对最强单步基线 FID 降 47%，B200 上 0.2 秒、M5 Max MacBook 上 3.2 秒",
+        "one_line_judgment": "苹果把「单图生 3D」从 20 多步扩散蒸馏到 1 步，并给出 MacBook Pro（M5 Max）上 3 秒级本地跑通的完整权重与 demo——这比数字本身更重要：它让「本地文本/图像→3D 资产」第一次在消费级 Apple Silicon 上接近实时，直接对打 Meshy/Tripo 一类云端 API 的入口。",
+        "ai_summary": "大白话：苹果的 AI 研究团队开源了一个叫 FLiTo 的模型，给它一张普通照片，它能「一步」就算出一个可旋转的三维物体，既可以是 3D 高斯（像游戏里那种从任意角度看都对的点云），也可以是网格模型。速度是：英伟达 B200 显卡 0.2 秒，苹果 M5 Max 笔记本 3.2 秒（不含抠图等步骤），画质比之前最强的单步模型好 47%（FID 越低越好）。它是从苹果此前 LiTo 模型「蒸馏」出来的，权重放在 Hugging Face，许可证是 Apple 研究用途，不能商用。",
+        "detailed_info": "据 arXiv/Hugging Face 与项目信息（本次实测网络可打开）：Apple 机器学习研究团队在 Hugging Face 发布 apple/FLiTo（创建于 2026-12-14T20:22Z，最后修改 12-17T07:20Z，当时 522 个赞、下载 0），并公开 GitHub apple-aiml-research/ml-flito（12-15T17:19Z 创建、12-17T07:52Z 推送，343 星）与项目页 apple-aiml-research.github.io/ml-flito/。\n\n论文/模型卡口径：FLiTo 是「fast one-step image-to-3D model」，设计新的损失函数在蒸馏时保留 LiTo（Surface Light Field Tokenization，ICLR 2026）的质量；它输出 LiTo tokenizer 的潜在 token，可解码为带视角相关外观的 3D 高斯，也可解码为网格。论文摘要称：单步生成器在单步 3D 生成器中达到 SOTA 速度与质量，相对最强基线 FID 降低 47%，在 NVIDIA B200 GPU 上 67.5 毫秒、MacBook Pro M5 Max 上 2.5 秒。\n\n模型卡速度表（输入到 3D 高斯：生成 latent token + 解码为 3D 高斯，50 个 Objaverse 物体平均，输入 518×518，不含抠背景与保存结果）：flito_1step.ckpt（4.1 GB）B200 0.2 秒 / H100 0.2 秒 / M5 Max 3.2 秒；flito_4step_dmdinit.ckpt（3.6 GB）0.3 / 0.4 / 8.5 秒；flito_4step_mfinit.ckpt（4.1 GB）0.4 / 0.5 / 9 秒；teacher LiTo flow-matching（25 步 Heun，CFG 3.0，3.6 GB）5.1 / 6.5 / 188 秒。另发布 LiTo tokenizer（lito_new.ckpt 1.1 GB）与 MeanFlow teacher（7.0 GB）等 9 个 checkpoint。\n\n使用条件：代码可在 macOS 14+ Apple silicon（MLX）跑 demo，或在 Linux NVIDIA GPU（A100/H100/B200，CUDA 12.8，测试于 B200）上跑 demo 与训练；权重与代码为 Apple Machine Learning Research Model License（apple-amlr，研究用途，非商用）。",
+        "ai_comment": "第一，口径分歧必须并列：模型卡/README 写「0.2 秒 on B200、3.2 秒 on M5 Max」，论文摘要 / 项目页写「67.5 ms on B200、2.5 秒 on M5 Max（MacBook Pro）」——两者相差约 3 倍（B200）。可能原因：README 是端到端（含解码为高斯）、论文是生成器部分或不同 batch/硬件设置；本站并列给出不擅自统一，引用时以对象为准并注明。「FID 降 47%」在摘要仅给相对值、未给绝对数值与基线名，无法判断绝对画质。\n\n第二，质量与适用范围：项目页与模型卡把 LiTo teacher 标为「highest」质量、FLiTo 1-step/4-step 标为「prototyping」；网格是 SDF 解码的副产物，PBR mesh 还是「work in progress」需另下 OVOXEL head；训练集是 Objaverse/Objaverse-XL，因此对拟真/复杂拓扑（人、动物、细杆件）质量未知。许可为 Apple AML R（研究用途），demo 可本地跑但商用不可直接使用。\n\n第三，为什么放 B 而不是 A：这是一个开源权重发布，但速度数字的官方口径有两种、论文 arXiv 编号在项目页仍是占位（TODO），且无第三方复现。该盯：arXiv 正式上线与同行评审版本；Apple 是否将其接入 macOS/Xcode 或 Vision Pro 内容管线；Meshy/Tripo/腾讯混元等云端 API 是否跟进「1 步 + 本地」定价。",
+        "key_facts": [
+          {
+            "metric": "单步生成耗时（模型卡）",
+            "value": "B200 0.2 秒、H100 0.2 秒、M5 Max MacBook 3.2 秒",
+            "baseline": "LiTo flow-matching teacher（25 步 Heun）B200 5.1 秒 / M5 Max 188 秒",
+            "condition": "flito_1step.ckpt 4.1 GB，50 个 Objaverse 物体平均，518×518 输入，不含抠背景与保存"
+          },
+          {
+            "metric": "单步生成耗时（论文摘要 / 项目页）",
+            "value": "B200 67.5 毫秒、M5 Max 2.5 秒",
+            "baseline": "—",
+            "condition": "与模型卡口径不一致，并列标注"
+          },
+          {
+            "metric": "FID 降幅",
+            "value": "较最强单步基线降低 47%",
+            "baseline": "最强基线 FID = 100%",
+            "condition": "论文摘要相对值，未给绝对分数与基线名"
+          },
+          {
+            "metric": "开源资产",
+            "value": "9 个 checkpoint：1-step 4.1 GB、4-step 3.6~4.1 GB、teacher 3.6/7.0 GB、tokenizer 1.1 GB 等；HF 522 likes / GitHub 343 stars（12-17 抓取）",
+            "baseline": "—",
+            "condition": "Hugging Face apple/FLiTo、GitHub apple-aiml-research/ml-flito、项目页"
+          },
+          {
+            "metric": "许可",
+            "value": "Apple Machine Learning Research Model License（apple-amlr）研究用途",
+            "baseline": "—",
+            "condition": "权重/代码许可；下载时会另拉 DINOv2（Apache-2.0）与 BRIA RMBG-2.0 等外部模型"
+          }
+        ],
+        "position_relation": "词库内 苹果机器学习研究（w-com-apple-ml）——继本站前收 Apple Depth Pro 2（2026-11-21-A-001）之后的又一次图像到 3D 相关开源；与 2026-11-21-A-001 那条同属「视觉基础模型 + 开源权重」路线。直接竞品：词库外/词库内 三启万物 VAST Tripo H3.5（2026-12-18-B-001）、腾讯混元 Hy3D 3.6（2026-12-16-A-003）、Meshy（2026-11-30-D-001）——那些是云端 API 按次收费，FLiTo 是研究许可的本地单步模型。与 2026-12-17-A-001 SpAItial Proxima-1（手机视频扫描→PBR 物体）同为「消费级 3D 资产生成」；与已核实的 Apple HALO（2026-11-04）人形机器人数据合成同属 Apple ML Research 但不同团队（Dorian Chan / Niki Nezakati 等）。",
+        "signal_strength": "中",
+        "tags": [
+          "Apple",
+          "FLiTo",
+          "LiTo",
+          "image-to-3D",
+          "3D 高斯",
+          "单步生成",
+          "蒸馏",
+          "Hugging Face",
+          "Apple Silicon",
+          "MLX"
+        ],
+        "terms": [
+          {
+            "term": "LiTo（Surface Light Field Tokenization）",
+            "definition_mechanism": "苹果此前（ICLR 2026）提出的表面光场 tokenizer：把图像编码为潜在 token，解码为带视角相关外观的 3D 高斯或网格表面，FLiTo 复用它的 tokenizer 与潜在空间",
+            "definition_contrast": "与把 3D 对象表示成纯几何网格的 TripoSR/InstantMesh 一类比，它把外观建模为视角相关的表面光场；与 NeRF 类隐式表示比，高斯可直接实时渲染"
+          },
+          {
+            "term": "一步蒸馏（1-step distillation，DMD / MeanFlow）",
+            "definition_mechanism": "先训练一个多步流匹配 teacher（此处 25 步 Heun），再把它的生成能力蒸馏进 1 步（或 4 步）生成器，同时用 2D 监督（特征分布匹配、语义一致、人类偏好）保持质量",
+            "definition_contrast": "与多步扩散逐步去噪相比，1 步推理调用一次网络；代价是蒸馏损失设计不好会崩坏细节，需要额外 2D 监督"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://huggingface.co/apple/FLiTo",
+            "type": "official"
+          },
+          {
+            "url": "https://github.com/apple-aiml-research/ml-flito",
+            "type": "official"
+          },
+          {
+            "url": "https://apple-aiml-research.github.io/ml-flito/",
+            "type": "official"
+          }
+        ],
+        "date": "2026-12-15",
+        "notes": "事件日 2026-12-15（GitHub 创建 12-15T17:19Z，HF 12-14 已创建、12-17 最后修改，radiancefields 12-17 文章、25launches 列 12-18 曝光）；按事件日属于 12-15 报告日窗口外，因本站此前两期未收、本周银行日有审查汇总需要而在此补录并排在 B 类。口径分歧：模型卡 0.2 秒 / 3.2 秒 vs 论文摘要与项目页 67.5 毫秒 / 2.5 秒，已并列。项目页「Paper」链接为占位（无 arXiv），只有 HF 模型卡与项目页文字。"
+      },
+      {
+        "item_id": "2026-12-20-B-003",
+        "category": "Software",
+        "title": "先临三维发布开放 3D 数字资产平台 ShiningSpace：整合 3D 扫描、3DGS、摄影测量与建模成果，浏览器端 3D Viewer 免专用软件演示，配 ShiningSpace 手机 App 拍照生成 3DGS 与圣诞扫描大赛",
+        "one_line_judgment": "扫描仪公司的下一段护城河不在硬件参数而在「扫完之后去哪儿」：先临把 EINSTAR EZ GO 的扫描结果、3DGS 与摄影测量产出汇入同一云端资产库，再用浏览器 Viewer 与手机 App 把消费级采集→分享→交易串成闭环，对标的是积木易搭/创想三维的社区与 Matterport 的资产托管。",
+        "ai_summary": "大白话：做 3D 扫描仪的先临三维（Shining 3D）上线了一个叫 ShiningSpace 的网站平台，专门放和卖「现实东西扫出来的三维模型」。不管你是用手持扫描仪扫的、用 3D 高斯技术拍的、还是无人机摄影测量做的，都能传到一个地方看、分享、下载；打开浏览器就能转着看细节、换背景、录演示，不用安装专业软件。手机 App 还能直接用摄像头拍一段就生成 3DGS。平台还在办圣诞 3D 模型扫描比赛，奖品就是他们家的 EINSTAR EZ GO 扫描仪。",
+        "detailed_info": "据 PR Newswire 2026-12-18 09:15 ET 稿（SHENZHEN, China, Dec. 18, 2026；页面服务端时间换算：datePublished 2026-12-18T14:15:00Z，即北京时间 12-18 22:15；另有法/西/德译文与同源重复稿）：先临三维发布 ShiningSpace，定位为开放数字生态，让用户创建、管理、分享和交易真实世界的 3D 资产。\n\n平台能力：把来自不同工作流的 3D 模型——3D 扫描、3D 高斯溅射（3DGS）、摄影测量、scan-based modeling——整合在一个平台里浏览、分享、下载；提供基于浏览器的 3D Viewer，可检查细节、定制环境、录制演示；支持灵活的访问控制与共享项目的授权下载。与先临自家硬件生态打通，提供「scan-to-share」工作流，以新款消费级扫描仪 EINSTAR EZ GO 为例（稿件称其「仅重 288 克」、支持无电脑的智能手机无绳操作、无需标记的蓝色激光与红外模式、AI 目标分离与 3DGS 集成）。\n\n社区与移动端：平台正在举办圣诞 3D 模型扫描大赛（奖品为 EINSTAR EZ GO）；ShiningSpace App 把网页能力搬到手机，开放摄像头扫描生成 3DGS，把日常瞬间变成永久、可分享的 3D 资产。平台还在向创作生态、社区互动与数字资产交易市场演进，含激励计划与版权保护。公司背景：先临三维 2004 年成立，提供高精度 3D 扫描软硬件，服务超过 100 个国家的客户。",
+        "ai_comment": "第一，口径分歧并列：PR 稿称 EINSTAR EZ GO「 weighs just 288 grams」，而本站 2026-11-13-A-002 收录先临国内发布时记录为 125 g（首发 5,999 元）。两者差 2.3 倍，可能为整机/含电池/含配件或英文稿笔误，本站不擅自统一，读者引用重量请以具体对象为准。\n\n第二，PR 稿是公司通稿（含四语译文与同源重复稿 302971408），除「288 克」外没有披露平台注册用户、模型数、定价、交易分成等任何量化数据；「行业领先」「开放生态」等定性描述需打折。平台交易市场「版权保护/激励计划」尚在规划中，不能当已上线功能。\n\n第三，时间与竞争：该事件发生在北京时间 12-18 22:15，属 12-19 报告日窗口边界外（本站 12-19 那期 9 条未收），按事件日归 12-18 后在 12-20 补录为 B。赛道位置：先临（扫描硬件→平台）vs 积木易搭/创想三维（社区+建模软件）vs Polycam/Luma（手机扫描+云端）vs Matterport（空间托管+电商 Store Tours 2026-12-19-B-010）——所有人都在把「一次性扫描数据」变成可反复访问的订阅资产。该盯：shiningspace.com 上线后注册用户与付费模型数；是否接入 EINSTAR 之外品牌扫描仪；App 端 3DGS 生成质量与云端存储成本。",
+        "key_facts": [
+          {
+            "metric": "平台整合的输入工作流",
+            "value": "4 类：3D 扫描、3DGS、摄影测量、scan-based modeling",
+            "baseline": "此前先临软件各管线分开处理与导出",
+            "condition": "PR Newswire 稿（12-18）"
+          },
+          {
+            "metric": "浏览器端 3D Viewer 与访问控制",
+            "value": "浏览器内检查细节、定制环境、录制演示；共享项目授权下载",
+            "baseline": "需安装专用桌面软件",
+            "condition": "同上；正文无性能/并发数据"
+          },
+          {
+            "metric": "EINSTAR EZ GO 重量（英文稿口径）",
+            "value": "288 克",
+            "baseline": "本站 2026-11-13-A-002 收录国内发布口径为 125 g（首发 5,999 元）",
+            "condition": "口径分歧，并列不统一"
+          },
+          {
+            "metric": "移动端能力",
+            "value": "ShiningSpace App 摄像头扫描生成 3DGS；圣诞 3D 模型扫描大赛奖品 EINSTAR EZ GO",
+            "baseline": "—",
+            "condition": "PR 稿"
+          },
+          {
+            "metric": "公司规模",
+            "value": "2004 年成立，服务 100+ 国家客户",
+            "baseline": "—",
+            "condition": "PR 稿 About SHINING 3D"
+          }
+        ],
+        "position_relation": "词库内 先临三维（w-com-shining3d）。延续 2026-11-13-A-002（EINSTAR EZ GO）、2026-12-05-B-003 / 2026-12-06-B-001（先临智星 EXStar Mobile 安卓与 iOS 上线，手机端重建设备绑定）与本站 2026-12-18 前后关于「扫描硬件→云端资产」的条目；与 2026-12-19-B-010（Matterport 3D 门店漫游接 Shopify/Adobe Commerce）同一命题的两端（海外空间托管 vs 国内扫描资产生态）。对词库内积木易搭、创想三维、知象光电、Polycam、Luma AI 及词库外 World Labs（Atlas）形成「扫描结果放在哪里」的竞争。",
+        "signal_strength": "中",
+        "tags": [
+          "先临三维",
+          "ShiningSpace",
+          "3D 数字资产平台",
+          "EINSTAR EZ GO",
+          "3DGS",
+          "扫描到分享",
+          "数字资产交易",
+          "摄影测量"
+        ],
+        "terms": [
+          {
+            "term": "scan-to-share 工作流",
+            "definition_mechanism": "扫描仪采集后在手机/云平台内实时处理并生成可在线查看的三维模型（含 3DGS），直接生成分享链接或授权下载，不再经过桌面软件导出文件",
+            "definition_contrast": "与传统的「扫完导出 PLY/OBJ → 用 MeshLab/CloudCompare 处理 → 邮件发送」相比，链路大幅缩短；但云端处理会受网络与平台存储/算力计费影响"
+          },
+          {
+            "term": "数字资产交易市场（digital asset marketplace）",
+            "definition_mechanism": "把扫描得到的 3D 模型作为可授权或售卖的资产在平台内流通，配套激励计划与版权保护",
+            "definition_contrast": "与 Sketchfab / TurboSquid 等通用 3D 模型市场相比，其模型来自真实物体的三维采集（带扫描精度），可用于逆向工程、数字孪生与打印"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.prnewswire.com/news-releases/go-beyond-scanning-shining-3d-launches-shiningspace-an-open-platform-for-real-world-3d-assets-302971467.html",
+            "type": "official"
+          },
+          {
+            "url": "https://github.com/sezer-muhammed/rawatta",
+            "type": "official"
+          }
+        ],
+        "date": "2026-12-18",
+        "notes": "事件日 2026-12-18（PR Newswire datePublished 2026-12-18T14:15:00Z = 北京时间 12-18 22:15，稿件正文署 SHENZHEN, China, Dec. 18, 2026）；按事件日属 12-19 报告日，本站 12-19 那期未收，在 12-20 补录为 B 类并在本条注明。口径分歧：EZ GO 英文稿 288 g vs 本站 11-13-A-002 国内口径 125 g，并列。来源为公司通稿（同源重复稿与多语译文），正文未给出 shiningspace.com 上线用户数/定价；该站本次抓取返回 JS 反爬页，未独立核验。"
+      },
+      {
+        "item_id": "2026-12-20-B-004",
+        "category": "Software",
+        "title": "地平线开源具身智能模型框架 HoloWorld：按「眼睛—小脑—大脑—协作」四层组织 LoFT、HoloMotion-2、HoloBrain-0.5、HWM-0 与 HoloAgent-1 五个模块；同日发布面向 L4 的征程 7P（2027 年上市）与星空 6P 量产出货",
+        "one_line_judgment": "地平线把自己过去一年零散发布的五个具身模型打包成一个开源框架，等于在英伟达 Isaac/GR00T 生态之外提出「车规芯片厂出品的具身全栈参考架构」；真正的差异化是它在车端已量产的征程/星空芯片可以把智驾数据闭环（HSD 基座、世界模型）复用到机器人。",
+        "ai_summary": "大白话：做汽车智驾芯片的地平线，在 12 月 18 日深圳的年度技术生态大会上宣布把他们家做机器人的五个 AI 模型（看东西的 LoFT、控制全身动作的 HoloMotion-2、会动手的 HoloBrain-0.5、懂物理世界的 HWM-0、以及管多个机器人的 HoloAgent-1）打包成一个叫 HoloWorld 的开源框架，按「眼睛、小脑、大脑、协作」四层分好，供开发者免费使用。同场还发布了给 L4 自动驾驶用的超级芯片征程 7P（2027 年才上市）、量产上车的星空 6P，并披露车规芯片累计出货突破 1700 万套、地瓜机器人芯片出货突破 1000 万颗。",
+        "detailed_info": "据光明网、南方网、环球网、经济网 12-18 报道：12 月 18 日以「新征程 共远征」为主题的 2026 地平线技术生态大会（Horizon Together 2026）在深圳开幕，创始人兼 CEO 余凯发布多项技术与产业进展。\n\n核心（本条）：面向具身智能的 HoloWorld 开源模型框架，五大模块按「眼睛、小脑、大脑、协作」四层组织——LoFT 视觉基座模型、HoloMotion-2 全身运控基座、HoloBrain-0.5 通用操作模型、HWM-0 具身世界基座模型、HoloAgent-1 具身通用 Agent 框架，覆盖空间感知、运动控制、通用操作、环境理解、自主协作；地平线称希望通过开放的模型框架、开发工具与开发者成长体系降低机器人开发门槛。\n\n同场硬件：征程 7P——面向 L4 自动驾驶的超级计算平台，国内首款基于物理 AI 计算架构打造的智驾芯片，原生 SoC 架构融合第四代 BPU「黎曼」（视觉 Transformer 性能提升 5 倍、面效比与通用 Vector 算力各提升 3 倍、Softmax 性能提升 10 倍、支持 2~32bit 全精度）与原生 CV ISP（视觉链路延时由主流方案 30 毫秒降至 400 微秒、12 路摄像头并行、全链路 12bit），支持 LPDDR6 带宽 768 GB/s，计划 2027 年推向市场。星空 6P 首发量产搭载于奇瑞风云 T9L（单颗 SoC 满足舱驾一体/纯智驾/纯智舱，舱驾一体 DDR 用量减 30%、单车成本省约 500 美元）。\n\n产业数据：车规芯片累计出货突破 1700 万套，覆盖超 40 个汽车品牌、近 500 款车型；地瓜机器人芯片累计出货突破 1000 万，覆盖 100 多个机器人品类；国内首个整车智能体操作系统咖咖虾 KKClaw 打通智驾与智舱；并联合中国汽车芯片标准检测认证联盟，承诺后续采用 8bit 稠密算力作为统一算力标注标准。",
+        "ai_comment": "第一，本条核心是「打包开源」，而非五个模型各自的首发：HoloBrain-0.5（2026-11-25-A-002）、HWM-0（2026-12-10-B-002）与 LoFT（2026-11-19-A-001）本站此前已单独收录，本条的新增信息是它们被组织为 HoloWorld 框架并加上 HoloMotion-2、HoloAgent-1；请注意不要与前述三条重复引用同一数字。框架的代码/权重是否在同一仓库下发、许可证为何、HoloMotion-2 与 HoloAgent-1 的指标，光明网/南方网稿均未给，只按新闻口径记录。\n\n第二，口径注意：「视觉 Transformer 性能提升 5 倍」「视觉链路延时 30 ms→400 微秒」「单车成本省 500/200 美元」「MPCI 60→1200 公里」均为地平线发布会自报，对比基准（「上一代」是哪颗、测试条件）未披露；「8bit 稠密算力统一口径」是联盟承诺，与现有厂商常见的稀疏 TOPS 不可直接换算。\n\n第三，为什么归 B 而非 A：事件日 12-18，属于 12-19 报告日（那期未收，本站在此补录）。地平线作为词库内公司，HoloWorld 是其具身战略的集大成表述但当日无新硬件/新数据，属框架级整合，信号「中」。该盯：HoloWorld 的 GitHub/模型卡实际仓库与 star 增长；是否绑定地平线/地瓜芯片；HoloMotion-2 是否有行走/操作基准数字；HWM-0 进入框架后是否再更新版本。",
+        "key_facts": [
+          {
+            "metric": "HoloWorld 模块构成",
+            "value": "5 个模块 4 层：LoFT（眼睛）、HoloMotion-2（小脑）、HoloBrain-0.5（大脑）、HWM-0（环境理解）、HoloAgent-1（协作）",
+            "baseline": "此前各模型分散发布（LoFT 11-18、HoloBrain-0.5 11-25、HWM-0 12-09）",
+            "condition": "光明网、南方网、环球网 12-18 报道"
+          },
+          {
+            "metric": "征程 7P 面向市场时间 / 关键规格",
+            "value": "计划 2027 年；LPDDR6 768 GB/s；视觉链路 30 ms → 400 微秒；12 路摄像头并行、12bit",
+            "baseline": "主流视觉链路 30 毫秒方案",
+            "condition": "公司发布会口径，第四代 BPU 黎曼 + 原生 CV ISP"
+          },
+          {
+            "metric": "车规芯片累计出货",
+            "value": "突破 1700 万套",
+            "baseline": "—",
+            "condition": "覆盖 40+ 品牌、近 500 款车型"
+          },
+          {
+            "metric": "地瓜机器人芯片累计出货",
+            "value": "突破 1000 万",
+            "baseline": "—",
+            "condition": "覆盖 100 多个机器人品类"
+          },
+          {
+            "metric": "舱驾一体成本节省",
+            "value": "DDR 用量减 30%、单车成本省约 500 美元（独立智驾省约 200 美元）",
+            "baseline": "独立方案",
+            "condition": "南方网报道口径，星空 6P 舱驾一体"
+          }
+        ],
+        "position_relation": "词库内 地平线（w-com-horizon）。直接延续 2026-11-25-A-002（HoloBrain-0.5）、2026-12-10-B-002（HWM-0 发布）、2026-11-19-A-001（LoFT）——本条为三者被纳入同一 HoloWorld 开源框架的「整合」节点。与 2026-12-20-A-001（北京人形天轶 3.0 + TG-WGI + Pelican-Unify 2.0）构成国内具身「模型框架开源（地平线）」vs「本体+模型+补贴（北京人形）」的两种生态打法；与 2026-12-19-A-001（九部门指南）同日前后呼应；与词库内 NVIDIA（Isaac/GR00T）、海光/摩尔线程（国产算力）及词库外北京人形同属具身开源生态竞争。",
+        "signal_strength": "中",
+        "tags": [
+          "地平线",
+          "HoloWorld",
+          "HoloMotion-2",
+          "HoloAgent-1",
+          "HWM-0",
+          "LoFT",
+          "征程 7P",
+          "星空 6P",
+          "具身智能",
+          "开源框架",
+          "物理AI"
+        ],
+        "terms": [
+          {
+            "term": "眼睛—小脑—大脑—协作四层组织",
+            "definition_mechanism": "HoloWorld 把机器人能力拆成视觉基座（LoFT，空间感知）、运动基座（HoloMotion-2，全身运控）、操作模型（HoloBrain-0.5，通用操作）、世界基座（HWM-0，环境理解与预测）与 Agent 框架（HoloAgent-1，多机协作调度）四层",
+            "definition_contrast": "与北京人形等把策略分成「大小脑分层（VLM+VLA）vs 世界模型（WFM/WAM）」两条并行路线相比，地平线把世界模型直接放进同一框架的第四层，而不是另立一条技术路线"
+          },
+          {
+            "term": "8bit 稠密算力统一口径",
+            "definition_mechanism": "不以 TOPS 纸面数字或稀疏/等效算力宣传，统一按 8bit 稠密算力标注芯片算力，由地平线联合中国汽车芯片标准检测认证联盟倡导",
+            "definition_contrast": "与行业常见的稀疏算力/等效算力（数字更大但难以横向比较）相比，稠密口径更保守；读者换算旧榜单数字时要先确认口径"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://economy.gmw.cn/2026-12/18/content_39161244.htm",
+            "type": "news"
+          },
+          {
+            "url": "https://car.southcn.com/node_37aef5c8b5/1a998f7643.shtml",
+            "type": "news"
+          },
+          {
+            "url": "https://www.huanqiu.com/article/4UTsHepUfQn",
+            "type": "news"
+          }
+        ],
+        "date": "2026-12-18",
+        "notes": "事件日 2026-12-18（2026 地平线技术生态大会，深圳），属 12-19 报告日窗口；本站 12-19 那期（9 条）未收，该条在 12-20 补录为 B 类。来源为光明网/南方网/环球网/经济网同日报道；发布会数字均为公司口径。HoloWorld 仓库地址、许可证、HoloMotion-2/HoloAgent-1 独立指标未披露，正文未写。"
+      },
+      {
+        "item_id": "2026-12-20-B-005",
+        "category": "Research",
+        "title": "独立研究者与 CMU 的 Rawatta 开源「免训练」多视角 3D Transformer 注意力加速：按层功能把 VGGT-Ω 全局注意力分三类 regime 近似，RTX 4070 SUPER 上 50 图快 2.08 倍，12 GB 显卡 200 图 12.5 秒、pose AUC@3 最多丢约 1 个点",
+        "one_line_judgment": "从 LLM 借来的「注意力稀疏化」加速器在 VGGT-Ω 这类多视角几何 Transformer 上普遍掉精度，Rawatta 的洞见是：这些模型的全局注意力不是稀疏的，而是按层扮演不同角色（全局聚合/跨图匹配/锚定首帧），应按角色区别近似；这为「用消费级显卡跑大场景前馈重建」提供了一条不用重训的加速路线。",
+        "ai_summary": "大白话：VGGT-Ω 是能一口气从几十上百张照片算出相机位姿和三维点的 AI 模型，但图越多，模型里「每张图都跟每张图互相对照」的计算量按平方暴涨。两个研究者（一个独立研究者 + CMU 的）发现：不能简单把这种对话剪稀——每层其实各干三种活之一：有的层是把全场景汇总、有的是跨图找同一点、有的是以第一张图为锚。于是按层的角色分别做低精度或跳过，不重新训练、不换模型，在 RTX 4070 SUPER 上 50 张图快了 2.08 倍，12 GB 显卡能处理 200 张图（官方代码 100 张就爆显存），姿态准确率最多只掉约 1 个点。",
+        "detailed_info": "据 arXiv:2611.17629v1《Training-Free Acceleration of Multi-View 3D Transformers via Regime-Aware Attention Approximation》（2026-11-13T00:59Z 提交）及项目页 sezer-muhammed.github.io/rawatta/（12-19 由作者发上 Hacker News，HN 帖子 12-19T20:31Z，1 分 0 评）：作者 M. Izzet Sezer（独立研究者）与 Sevval Belkis Dikkaya（卡内基梅隆大学）。\n\n核心发现：对三款多视角 Transformer（VGGT-Ω、VGGT-1B、π³）在 7 个数据集上的全局注意力做分析，每一层都扮演三种角色之一——在整个场景上做平均（aggregation）、跨多图匹配同一点（matching）、或以第一帧为锚（anchoring，VGGT-Ω 强关注首帧、VGGT-1B 弱、无参考帧的 π³ 则完全没有）。\n\n实测（RTX 4070 SUPER，50 张图）：整体较官方 VGGT-Ω 代码快 2.08 倍（其中自研 CUDA 引擎贡献 1.61 倍、RAWATTA 近似贡献 1.29 倍）；12 GB 显存 GPU 上 200 张图 12.5 秒，比精确引擎快 1.66 倍，而官方代码 100 张就显存不足；在 10 帧序列、6 个数据集中最差的一个上，姿态精度（AUC@3）相对官方 VGGT-Ω 最多丢约 1 个点（RAWATTA 对官方代码 −1.03；AUC@30 曲线同样展示）。项目页并给出对照：合并或丢弃匹配层键的加速器（AVGGT/GPA-VGGT 类条目）掉点最多。\n\n代码在 GitHub sezer-muhammed/rawatta（2025-11-14 创建，11-16 推送，0 star），以 Rust + CUDA 实现；论文摘要称在 7 个数据集上验证（消融细节未从摘要页完整取得）。",
+        "ai_comment": "第一，热度需冷静：HN 帖 12-19T20:31Z 发布时仅 1 分 0 评，尚无社区验证；GitHub 0 star。项目页数字来自作者自测与论文表格，本站未复现；「2.08×」分解为 1.61× CUDA 引擎 + 1.29× RAWATTA 近似，纯算法加速只有约 1.29×，其余来自工程实现，引用时不要只写 2.08×。\n\n第二，「最多丢约 1 个点」是 10 帧序列、6 数据集里最差的 AUC@3（−1.03），但加速对照是 50 张图场景，两者不是同一组序列（论文 Fig.1b/c 说明延迟测 50 帧、精度测 10 帧序列）；长序列质量是否同样保持约 1 点未在摘要中说明。另外 VGGT-Ω 24 层里只保留 block 15 与 block 4 为 16 位，其余低精度；6/7 数据集校准阈值——这些都说明需要按模型与数据分布调参，不是即插即用。\n\n第三，归因：论文 v1 提交于 11-13，GitHub 11-14 创建，12-19 才在 HN 曝光——按「事件发生日」属 11 月历史，本条按 12-19 曝光归入 12-20 报告日，应视为「被重新发现的旧论文」而非当日新成果；它进入本站的理由是 HN 曝光触发的可复用工程价值（免训练、Rust/CUDA 实现、消费级显卡 200 图）。该盯：VGGT-Ω/π³ 官方仓库是否合并类似优化；200 图 12.5 秒的显存占用与质量；第三方复现。",
+        "key_facts": [
+          {
+            "metric": "50 张图推理加速（RTX 4070 SUPER）",
+            "value": "2.08×（相对官方 VGGT-Ω 代码）",
+            "baseline": "官方 VGGT-Ω 代码 = 1×；官方代码 100 张图 OOM",
+            "condition": "作者自测；分解为 CUDA 引擎 1.61× × RAWATTA 近似 1.29×"
+          },
+          {
+            "metric": "12 GB 显存 GPU 上的 200 张图",
+            "value": "12.5 秒（1.66× 于 exact engine）",
+            "baseline": "官方代码 100 张图即显存溢出",
+            "condition": "作者自测（Tab.2, Sec.5.5）"
+          },
+          {
+            "metric": "姿态精度损失",
+            "value": "AUC@3 最多约 1 个点（RAWATTA 对官方代码 −1.03）",
+            "baseline": "官方 VGGT-Ω",
+            "condition": "10 帧序列，6 个数据集中最差者"
+          },
+          {
+            "metric": "核心分类",
+            "value": "VGGT-Ω 的 24 层每层属于 3 类 regime 之一（aggregation / matching / anchoring）；仅 block 15 与 block 4 保留 16 位",
+            "baseline": "LLM 系加速器假设注意力稀疏",
+            "condition": "项目页与论文分析（7 个数据集）"
+          },
+          {
+            "metric": "代码与曝光",
+            "value": "GitHub sezer-muhammed/rawatta（Rust + CUDA，11-14 创建，0 star）；HN 12-19T20:31Z 发帖（1 分 0 评）",
+            "baseline": "—",
+            "condition": "本次实测抓取"
+          }
+        ],
+        "position_relation": "词库外（学术/开源工具）。与 2026-12-03-B-006（SVD³ 让前馈几何模型免训练压缩，VGGT/π³ 推理降超 30%）是同一目标的不同路线——SVD³ 压权重秩、Rawatta 近似跨图注意力调度；与 2026-12-20-B-006（MoWorld-1.5）中 Depth Anything 3 / VGGT-Ω 作深度基座被调用同属 VGGT 应用化；对应词库内 NVIDIA（VGGT-Ω 发布方）与 Apple（深度/几何基础模型）生态。与 2026-12-15-A-003（VGGT-Ω 位姿优化，ETH3D AUC@1 23.1→86.4）、2026-12-17-B-008（PivotSplat）等「前馈 3DGS 轻量化」条目同题。",
+        "signal_strength": "弱",
+        "tags": [
+          "Rawatta",
+          "VGGT-Ω",
+          "π³",
+          "注意力近似",
+          "免训练加速",
+          "多视角 Transformer",
+          "Rust",
+          "CUDA",
+          "Hacker News",
+          "定位精度"
+        ],
+        "terms": [
+          {
+            "term": "注意力 regime（aggregation / matching / anchoring）",
+            "definition_mechanism": "论文把多视角 Transformer 每层全局注意力的功能归纳成三类：对整个场景求平均的 aggregation、把不同图像中同一 3D 点对应的 matching、以及以第一帧（参考帧）为坐标锚的 anchoring",
+            "definition_contrast": "与 LLM 稀疏注意力（每个 token 只看少数几个 token）假设不同：这些层的注意力并不稀疏，简单丢弃或合并键导致匹配类层掉点最多"
+          },
+          {
+            "term": "免训练注意力近似（training-free attention approximation）",
+            "definition_mechanism": "不改动已发布模型权重、不重训，仅按层的 regime 对不同层采用不同精度/跳过策略（如一致上下文层走 INT8 QK/FP8 PV、敏感锚定层保留 16 位），配合自写 CUDA 引擎获得加速",
+            "definition_contrast": "与剪枝/蒸馏/量化感知训练相比无需 GPU 小时与数据；代价是策略按模型逐层标定、迁移到新模型要重做分析"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://arxiv.org/abs/2611.17629",
+            "type": "paper"
+          },
+          {
+            "url": "https://sezer-muhammed.github.io/rawatta/",
+            "type": "project"
+          },
+          {
+            "url": "https://news.ycombinator.com/item?id=50969804",
+            "type": "news"
+          }
+        ],
+        "date": "2026-12-19",
+        "notes": "事件日按 Hacker News 曝光日 2026-12-19T20:31Z（北京时间 12-20 04:31）计，归 12-20 报告日窗口；论文 v1 arXiv 2611.17629 实际提交于 2026-11-13，GitHub 11-14 创建——属旧论文 12-19 重新被曝光，读者请勿当作 12-19 新成果。数字均取自项目页/arXiv 摘要与作者表格，未复现；GitHub star 与 HN 分数为 12-20 06:00 左右实测（0 star、1 分）。"
+      },
+      {
+        "item_id": "2026-12-20-B-006",
+        "category": "Research",
+        "title": "魔芯科技 MoWorld-1.5 技术报告：以「重建原生」路线把世界模型做成可导航 3D 高斯，MoPano-360 做全景先验、MoLM 理解、MoNav 导航、MoSpace 高斯外点修正；引用表对 Marble 的 NIQE 5.820 vs 7.065、MUSIQ 36.933 vs 29.715",
+        "one_line_judgment": "MoWorld-1.5 与 MoWorld 2.0（TriWorldBench 登顶的实时交互版本）是同一系列的两条分支：2.0 卖视频式交互帧率，1.5 把输出换成持久、可寻路、带外点修正的 3D 高斯场景；它证明商业世界模型公司也在往「显式可重渲染几何」靠。",
+        "ai_summary": "大白话：做 4D 世界模型的魔芯科技又放出 MoWorld-1.5 的论文和一个开源项目页。它的思路是别只生成一段视频，而是真正建出一个存在的三维世界存起来，让你能走进去、转到别处还看得到：先用 MoPano-360 生成高质量全景图当初始印象，再让 MoLM 看懂语义、MoNav 规划往哪探索，世界生成步用升级的几何记忆保证不同视角看到的东西位置一致，最后 MoSpace 把观测变成 3D 高斯场景并修掉噪点。论文还对比了商业的 Marble 等，在无参考画质指标上自报更好。",
+        "detailed_info": "据 arXiv:2612.27264v1《MoWorld-1.5: A Reconstruction-Native World Model for Navigable 3D Worlds》（2026-12-16T13:21Z 提交，12-19 更新版本；MoWorld Team，KOKONI 3D / Moxin Technology 魔芯科技 27 位作者）：面向「从有限观测构建可交互、仿真就绪的 3D 世界」的目标，作者认为以视频生成为中心的路线在空间一致性、几何保真度与推理成本上有根本约束，因此提出「重建原生（reconstruction-native）」世界模型，统一生成式的观测扩展与显式 3D 重建，输出持久、可导航、可渲染的空间表示而非瞬态视频帧。\n\n四阶段流水线：①World Prior Initialization——MoPano-360 初始化全景提升保真度与物体丰富度，奠定 3D 场景初始结构；②World Interpretation——MoLM 做语义理解与推理，随后 MoNav 规划探索式导航；③World Generation——升级 MoWorld 的几何记忆机制，显式强制跨视图空间一致性，向未观测区域扩展；④World Reconstruction——MoSpace 将观测提升为带外点修正（outlier correction）的 3D 高斯溅射表示，支持实时渲染。摘要称在多个基准上 MoWorld-1.5 在优于开源与商业方法的同时部署成本更低。\n\n论文定量（arXiv HTML 表格，本次直接拉取）：Table 5 对商业模型 Marble 的无参考渲染画质——NIQE 5.820 vs 7.065（越低越好）、Laplacian 方差 38.353 vs 15.644、熵 6.987 vs 6.876、RMS 对比度 48.310 vs 45.832、MUSIQ 36.933 vs 29.715、CLIP-IQA 0.2252 vs 0.2052、DOVER 0.5954 vs 0.5908；Table 4 高斯精修——Ours PSNR 25.1470 / SSIM 0.8237 / LPIPS 0.2432，对比初始 3DGS 25.1070 / 0.8188 / 0.2629、Difix3D 24.5866 / 0.8182 / 0.2592、FreeFix 22.6703 / 0.7687 / 0.3328；Table 2 全景深度——Depth Anything 3 全程 0.2537 AbsRel / 0.6286 δ1（Stanford2D3D）与 0.4456 / 0.4503（Matterport3D）。论文另称在 MoLM 与 Matterport3D 上分别把 AbsRel 从 0.4456 降到约 0.368、δ1 从 0.8291 提到约 0.45（表 2 片段，后者数字排版需回原文核对，此处仅作原始报告引述）。项目页 GitHub/Site 指向 moxin.com 与 Project Page（updated Dec 18, 2026）。",
+        "ai_comment": "第一，归因：本条与本站 2026-12-19-B-006（魔芯 MoWorld 以 73.89 分登顶 TriWorldBench，对应 MoWorld 2.0 实时交互版）不是同一事件——前者是 1.5 版技术报告（arXiv 12-16 提交、项目页 12-18 更新），后者是 12-18 的榜单成绩。两条均出现「魔芯」「MoWorld」但产品版本、指标、评测不同，读者请勿视为重复。\n\n第二，数字取舍：本条目只写入从 arXiv HTML 直接抓取到的表 2/4/5 数字；其他未在 HTML 文本中直接核到的深度与精度指标不写入 key_facts，读者引用前请以 arXiv 原文为准。Table 5 对比的 Marble 是 World Labs 商业产品（已关停，见 2026-11-24-A-001），其渲染分辨率与采样配置论文未在 HTML 文本中明示（或位于不同章节），对比存在可能的不对等。\n\n第三，意义：「重建原生」与「视频生成」路线之争在本窗口同时有两条证据——TTT-Drive 用记忆做前馈重建、MoWorld-1.5 用重建做世界模型；两条都指的是「显式几何」并非视频帧。该盯：MoWorld-1.5 是否开源代码/权重（目前只见项目页）；MoLM 深度指标在 Matterport3D 上的提升是否在其他设置复现；TriWorldBench 榜单中 1.5 是否上榜。",
+        "key_facts": [
+          {
+            "metric": "对 Marble 的无参考渲染质量（Table 5）",
+            "value": "NIQE 5.820 vs 7.065；MUSIQ 36.933 vs 29.715；CLIP-IQA 0.2252 vs 0.2052；Laplacian 方差 38.353 vs 15.644",
+            "baseline": "商业模型 Marble 的对应数值",
+            "condition": "arXiv HTML Table 5 原文；对比设置以论文为准"
+          },
+          {
+            "metric": "高斯外点修正（Table 4）",
+            "value": "PSNR 25.1470 / SSIM 0.8237 / LPIPS 0.2432",
+            "baseline": "初始 3DGS 25.1070 / 0.8188 / 0.2629；Difix3D 24.5866 / 0.8182 / 0.2592",
+            "condition": "arXiv HTML Table 4 原文"
+          },
+          {
+            "metric": "全景深度基座（Table 2）",
+            "value": "Depth Anything 3 全程全景 AbsRel 0.2537、δ1 0.6286（Stanford2D3D）；0.4456、0.4503（Matterport3D）",
+            "baseline": "论文报告进一步融合后 Matterport3D AbsRel 降 0.0776、RMSE 降 0.0915、δ1 升 0.0756",
+            "condition": "arXiv HTML Table 2 与正文引述"
+          },
+          {
+            "metric": "论文与项目",
+            "value": "arXiv 2612.27264v1（12-16 提交、12-19 更新）；项目页标注 last updated Dec 18, 2026；MoWorld Team / 魔芯科技 27 位作者",
+            "baseline": "—",
+            "condition": "arXiv API 与项目页；代码/权重未在本次核实到开源仓库"
+          }
+        ],
+        "position_relation": "词库内 魔芯科技（w-com-moxin）。与 2026-12-19-B-006（MoWorld 登顶 TriWorldBench，MoWorld 2.0 实时交互版）为同一公司的不同版本/分支，本条已在 notes 区隔；延续 2026-11-06-A-002（MoWorld 2.0 乌镇首发，70 FPS、昇腾全栈）。与 2026-12-19-B-005（高德 ABot-World Studio）同属国产世界模型「输出 3DGS 资产」路线；与 2026-12-20-A-002（TTT-Drive）、2026-12-20-B-001（WorldAtlas）共同组成「视频生成派 vs 重建原生派」的对照；被用作对比的 Marble（World Labs）见本站 2026-11-24-A-001（关停、转向 Atlas）。",
+        "signal_strength": "中",
+        "tags": [
+          "魔芯科技",
+          "MoWorld-1.5",
+          "重建原生",
+          "世界模型",
+          "MoPano-360",
+          "MoLM",
+          "MoNav",
+          "MoSpace",
+          "3D 高斯",
+          "Marble",
+          "全景深度"
+        ],
+        "terms": [
+          {
+            "term": "重建原生世界模型（reconstruction-native world model）",
+            "definition_mechanism": "不以输出视频帧为目标，而是把观测扩展、语义理解、导航与显式 3D 重建（此处为 3D 高斯）放进同一管线，生成持久、可导航、可实时渲染的空间表示",
+            "definition_contrast": "与视频生成式世界模型（如 Genie/Minimax/世界生成视频）相比，它输出的是可反复重渲染的几何资产，空间一致性由显式表示保证；代价是外观细节与复杂动态弱于视频模型"
+          },
+          {
+            "term": "外点修正（outlier correction）/ 几何记忆",
+            "definition_mechanism": "初始 3DGS 由跨视角融合得到，可能残留漂浮物与伪影；MoSpace 在提升到高斯后做外点修正提升渲染。几何记忆是 MoWorld 生成步中维护跨视角一致性的状态，1.5 版升级为显式强制一致性并扩展到未观测区",
+            "definition_contrast": "与朴素地把新视角高斯直接并入场景相比，几何记忆约束新生成内容与已有区域一致；与 3DGS 外点剔除的常见启发式（密度/透明度阈值）比，文中未细述其判据，读者请以原文为准"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://arxiv.org/abs/2612.27264",
+            "type": "paper"
+          },
+          {
+            "url": "https://arxiv.org/html/2612.27264v1",
+            "type": "paper"
+          }
+        ],
+        "date": "2026-12-18",
+        "notes": "事件日取项目页「Last Updated December 18, 2026」（arXiv v1 提交 2026-12-16T13:21Z、12-19 更新版本）；归 12-19 报告日窗口边，本站 12-19 那期未收、在 12-20 补录为 B 类。与 2026-12-19-B-006（MoWorld 2.0 登顶 TriWorldBench）不是同一事件。数字仅取 arXiv HTML 表格原文（Table 2/4/5）；此前摘要中部分 MoLM/Acc@100 数字本轮未复核到，未写入。"
+      },
+      {
+        "item_id": "2026-12-20-D-001",
+        "category": "Research",
+        "title": "《Learn from Color, Deploy without it》用彩色激光雷达做「老师」：视觉基础模型生成伪标签蒸馏进无色 LiDAR 网络，在未见过的 PandaSet / GOOSE / SemanticPOSS 上冻结模型 mIoU 71.30% / 55.13% / 59.09%，推理时只需测距与标定",
+        "one_line_judgment": "彩色点云一直被视为昂贵的「附加品」，这篇把「颜色」只当训练期监督信号用——部署时把彩色传感器拿掉，只用几何就能做开放词表分割；对 Ouster Rev8 这类主打原生彩色的雷达，这是把「多花钱买彩色」转化为可复用监督资产的最直接论证。",
+        "ai_summary": "大白话：新的彩色激光雷达扫描时能同时记下每个点的颜色。宾大等团队的研究想：既然有颜色，不如让能看懂图片的 AI 大模型在这些彩色点云上「先当老师」，猜出哪些是车、树、人，然后用这些猜测当教材去训练一个只靠激光测距、看不到颜色的学生模型。学生练成后，即便部署的雷达没有彩色功能，它也能按文字指令找出车、树、人。在它没见过的三个数据集上准确率（mIoU）分别是 71%、55%、59%。",
+        "detailed_info": "据 arXiv:2612.14063v1《Learn from Color, Deploy without it: Open-Vocabulary LiDAR Segmentation across Sensors》（2026-12-08T22:46Z 提交，cs.CV；作者 Shenbagaraj Kannapiran、Junmin Liu、Ian Miller、Vibhor Sood、Eric Eaton、Camillo Jose Taylor——宾夕法尼亚大学 GRASP 等）与苏州索亚机器人 12-18 10:13 的行业解读《彩色即监督：Ouster真彩多光谱，用色空同构破解标注瓶颈》：\n\n问题：开放词表分割（按文字指令识别任意物体）落地最大成本是人工标注；传统激光雷达只输出距离与反射率，点云很难直接辨识。论文利用近期彩色激光雷达（能同时记录外观与 3D 测量）作为自动监督来源。\n\n方法：用视觉基础模型在彩色雷达记录上生成语义伪标签、独立查询掩码与语言对齐的区域特征，并把两种监督蒸馏进一个可用文字查询的 LiDAR 网络；为适应不同传感器的光束排布差异，用一个残差角域规范化器（residual angular canonicalizer）把标定好的射线从原生光束布局映射到共享网格。颜色处理只存在于监督生成阶段，训练完的网络仅凭 LiDAR 测量与标定即可预测语义标签与文本条件掩码（「tree」与「tree trunk」这类相关概念可选择重叠区域）。\n\n结果：冻结模型评测在未见过的 PandaSet、GOOSE、SemanticPOSS 三个数据集上、共享五类（车、地面、建筑、人、植被）口径下达到 71.30%、55.13%、59.09% mIoU；另有 KITTI 微调、室内教师一致性、降低光束密度等补充研究。索亚文章称研究基于 Ouster OS0-128 采集彩色点云，并提及配套代码仓库开放（支持 Ouster 数据离线推理与 ROS 2 实时流，商用前需确认作者授权）——代码细节未在本次核实。",
+        "ai_comment": "第一，口径：mIoU 三值为「冻结模型」在共享五类 taxonomy 下的结果，且是跨传感器（未见过的数据集）评测，不是对全部 19 类 SemanticKITTI 或 nuScenes 的开放词表评测；索亚文中「SAM3 生成伪标签」「ROS 2 实时流」来自渠道商对论文的转述，本次只从 arXiv 摘要核到「视觉基础模型生成伪标签」，未直接核实 SAM3 型号。\n\n第二，归因：论文 12-08 提交，索亚 12-18 发文是为自家代理的 Ouster 产品（REV8 主打原生彩色）做技术背书，属渠道商二次解读而非 Ouster 官方公告/新品；收录理由是该文把「彩色即监督」做成中文可读的完整链路（伪标签→跨传感器规范化→无色部署），并提到两篇配套研究：CMU Tartan* 数据集（109 小时多模态，Ouster OSDome-128 主传感器 + ZED X + 毫米波 + 红外 + 事件相机）与筑波大学/AIST 的 LiV3R（Ouster OS1-128 纳入微调数据）。Ouster 属词库内主体（本站此前已收录多条）。\n\n第三，影响与风险：若「训练用彩色、部署无色」成立，彩色激光雷达的价值从「每台都要买彩色」变成「只在采集/标注车队买彩色」，会重塑彩色雷达的单台 ASP 逻辑——对 Ouster（Rev8 主推原生彩色）是双刃剑；对禾赛/速腾/图达通等以反射率为主的车规雷达则是利好（可复用别人的彩色数据）。口径限制：依赖彩色雷达先验数据的覆盖度，室内/夜间等彩色质量差的场景伪标签会退化；五类 taxonomy 比开放词表场景窄。该盯：作者仓库是否开源与能否跑 Ouster 数据；在 SemanticKITTI 全类上的数字；车规雷达厂商是否公开采用该蒸馏流程。",
+        "key_facts": [
+          {
+            "metric": "跨数据集冻结 mIoU（未见过的三个数据集）",
+            "value": "PandaSet 71.30%、GOOSE 55.13%、SemanticPOSS 59.09%",
+            "baseline": "—（不同数据集间不可直接比较）",
+            "condition": "共享五类 taxonomy：车、地面、建筑、人、植被；冻结模型评测"
+          },
+          {
+            "metric": "训练与推理所需的传感器",
+            "value": "训练：彩色 LiDAR 记录 + 视觉基础模型伪标签；推理：仅 LiDAR 测量（距离/反射率）+ 标定",
+            "baseline": "常规开放词表 LiDAR 分割需大量人工逐点标注",
+            "condition": "arXiv 摘要口径"
+          },
+          {
+            "metric": "跨传感器对齐",
+            "value": "残差角域规范化器把不同雷达原生光束布局的标定射线映射到共享网格",
+            "baseline": "—",
+            "condition": "摘要"
+          },
+          {
+            "metric": "相关研究",
+            "value": "CMU Tartan* 数据集 109 小时多模态（Ouster OSDome-128 为主）；筑波大学/AIST LiV3R 用 Ouster OS1-128 微调",
+            "baseline": "—",
+            "condition": "索亚 12-18 文章；论文 arXiv 摘要未列"
+          }
+        ],
+        "position_relation": "词库内 Ouster（w-com-ouster）：本条是 Ouster 彩色激光雷达的第三方应用研究/渠道解读，非 Ouster 官方新事件。与本站 2026-12-08-B-001（LiV3R 把 MapAnything 迁到激光雷达）为同一篇配套论文的关联；与 2026-12-19 前后「激光雷达公司向具身数据采集扩张」主线（速腾空间相机、奥比中光数采平台）呼应；与 2026-12-12-B-001（奥比中光调研：机器人 3D 视觉感知份额约 29%）同属「感知传感器如何变成训练数据来源」的叙事。",
+        "signal_strength": "弱",
+        "tags": [
+          "Ouster",
+          "彩色激光雷达",
+          "开放词表分割",
+          "伪标签",
+          "蒸馏",
+          "跨传感器",
+          "PandaSet",
+          "GOOSE",
+          "SemanticPOSS",
+          "LiDAR"
+        ],
+        "terms": [
+          {
+            "term": "开放词表 LiDAR 分割（Open-Vocabulary LiDAR Segmentation）",
+            "definition_mechanism": "用文本查询而非固定类别表来分割点云：模型对任意外接文字指令（如「树干」「临时路障」）输出对应区域，无需为每个新类别重新标注",
+            "definition_contrast": "与传统闭集语义分割（预先固定几十类、每类都要人工标注）相比，省去逐类标注但依赖视觉语言对齐质量"
+          },
+          {
+            "term": "彩色 LiDAR / 色空同构（color-space isomorphism）",
+            "definition_mechanism": "部分新一代激光雷达在测距的同时原生记录每个点的 RGB，颜色与三维坐标在物理层面同源对齐；相比相机投影上色，免去外参标定误差与遮挡空洞",
+            "definition_contrast": "与「灰度反射率 + 事后用相机颜色投影着色」相比，原生颜色对每个点更可靠；索亚文章称这正是 Ouster Rev8 主推原生彩色的工程价值"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://arxiv.org/abs/2612.14063",
+            "type": "paper"
+          },
+          {
+            "url": "https://www.soyrobotics.com/news/shownews.php?id=282",
+            "type": "news"
+          }
+        ],
+        "date": "2026-12-18",
+        "notes": "事件日取渠道商解读文 2026-12-18 10:13（soyrobotics.com 苏州索亚，Ouster 合作服务商）；论文 arXiv:2612.14063v1 实际提交 2026-12-08T22:46Z。属第三方解读/渠道背书，非 Ouster 官方发布；因此按弱信号入 D 类。mIoU 数字取自 arXiv 摘要；索亚文中「SAM3」「Ouster OS0-128 采集」等细节未在 arXiv 摘要中直接核到，正文已标注。"
+      },
+      {
+        "item_id": "2026-12-20-D-002",
+        "category": "Research",
+        "title": "武大团队 InfraGen 从稀疏街景图像做「米制锚定」的路侧基础设施生成式 3D 重建：不重训生成模型、不需 LiDAR 输入，WHU-Infra3D 上 Chamfer 距离 0.1113→0.0767 米、综合 0.1382→0.0729 米，可测率（CD<0.5 m）83.59%→96.49%",
+        "one_line_judgment": "路侧设施（监控杆、交通标志、护栏）的实景重建过去复用单视图 3D 生成会「尺度不对、同款物件长得不一样」；InfraGen 把测试时优化与多视图几何约束拼在生成模型外面，不重训模型就拿到了米制尺度和形态一致，给低成本城市基础设施普查提供了一个可落地的路线。",
+        "ai_summary": "大白话：用街景车或手机拍几张路边照片，AI 生成模型能「猜」出一根摄像头杆的完整三维形状，但猜出来的东西没尺度（不知道多长）、同一个路口的三个红绿灯还可能长得各不相同。武汉大学等团队做了个 InfraGen：不重新训练生成模型，而是在测试时用多视角几何去约束它——先用一张最清楚的图初始化，再用可微渲染把生成形状对齐到米制尺度并让重复出现的同类物件长一样。结果在自建的路侧设施数据集上，形状误差降了约三分之一，能被当作可量测模型的比例从 83.6% 提到 96.5%。",
+        "detailed_info": "据 arXiv:2612.26194v1《InfraGen: Metric-Anchored and Morphology-Consistent Generative 3D Reconstruction of Roadside Infrastructure from Sparse Street-view Images》（2026-12-17T18:59 批次提交，cs.CV；作者 Chong Liu、Mingyu Xie、Yang Jia、Zhen Dong 等 5 人；页面称单位含武汉大学等，本轮未在摘要页核到全部单位）：\n\n问题：从街景图像重建路侧基础设施（urban mapping / 基础设施台账）受制于稀疏视点与遮挡，常规多视图重建不完整；单视图 3D 生成模型能从部分观测推断完整形状，但输出没有尺度（unscaled）且同一类物件的多次重建形态不一致。\n\n方法：InfraGen 是测试时优化（test-time optimization）框架，把生成式形状补全与几何约束结合，无需重训生成模型、也不需要 LiDAR 作为重建输入；先用 SAM3D-Objects（单视图 3D 生成）选择一张可靠主视图做初始化，再通过可微多视图渲染以两个互补目标把生成物对齐（view-space projective… 摘要截断，后一目标细节未取全）。\n\n结果：自建 WHU-Infra3D 基准——2,846 个物体、10 个类别；Chamfer 距离 0.1113 m → 0.0767 m，macro 平均 0.1382 m → 0.0729 m；可测率（Chamfer < 0.5 m 的比例）83.59% → 96.49%。（数字取自摘要页，细节表未逐项读。）",
+        "ai_comment": "第一，样本与口径：结果建立在 WHU-Infra3D（自建、2,846 个物体、10 类）上，不是公开基准；「可测率」定义为 CD<0.5 m 的物体比例，与实景三维验收用的中误差/最大误差口径不同，引用时需注明。摘要只取到方法前半段，两个互补目标的公式与消融未取得；本轮亦未打开 PDF。\n\n第二，「不重训、不靠 LiDAR」是其卖点，但初始化依赖 SAM3D-Objects 这一单视图生成模型，整体质量天花板由该模型决定；测试时优化对每件物体做可微渲染，规模化处理整座城市时的计算成本未披露。\n\n第三，行业位置：路侧基础设施数字化的买方是市政、电力、运营商（灯杆、监控杆、基站、交通设施），与词库内超图软件、数字绿土、万集科技（路侧感知）以及本站 2026-12-17-A-003（通州区 269 个路口路侧感知设备评标）在需求上同向；技术侧与 2026-12-14-B-002（Scenic 单目无人机在线构建开放集 3D 场景图）同属「稀疏观测 + 生成先验」做城市资产台账。该盯：是否有代码/数据集公开；在 WHU-Infra3D 之外公开数据集（如城市级路侧资产）的泛化。",
+        "key_facts": [
+          {
+            "metric": "Chamfer 距离（WHU-Infra3D）",
+            "value": "0.1113 m → 0.0767 m；macro 0.1382 m → 0.0729 m",
+            "baseline": "未用米制锚定/形态一致的生成式重建基线",
+            "condition": "WHU-Infra3D 自建基准，2,846 个物体、10 个类别"
+          },
+          {
+            "metric": "可测率（CD < 0.5 m）",
+            "value": "83.59% → 96.49%",
+            "baseline": "同上",
+            "condition": "摘要文字口径"
+          },
+          {
+            "metric": "方法前提",
+            "value": "test-time optimization；不重训生成模型、不需 LiDAR 输入；用 SAM3D-Objects 初始化",
+            "baseline": "常规多视图重建需密集视点；单视图生成模型输出无尺度",
+            "condition": "arXiv 摘要"
+          }
+        ],
+        "position_relation": "词库外（学术条目，武汉大学等）。与本站 2026-12-17-A-003（通州区路侧智能感知设备 269 个路口评标，万集科技第一）形成需求—技术呼应；与 2026-12-14-B-002（Scenic 在线 3D 场景图）同属开放集城市资产自动化；与词库内超图软件、数字绿土、万集科技（路侧感知）、高德等城市级三维玩家在「实景三维中国/城市信息模型」上下游；与 2026-12-17 批次同为「生成先验 + 几何约束」方法族（见 D-003 PAGE 同类）。",
+        "signal_strength": "弱",
+        "tags": [
+          "InfraGen",
+          "路侧基础设施",
+          "街景重建",
+          "米制锚定",
+          "生成式 3D",
+          "测试时优化",
+          "SAM3D",
+          "WHU-Infra3D",
+          "实景三维",
+          "城市信息模型"
+        ],
+        "terms": [
+          {
+            "term": "米制锚定（metric anchoring）",
+            "definition_mechanism": "把生成的 3D 形状通过多视图可微渲染与几何约束对齐到真实米制尺度，让输出的长宽高可被量测",
+            "definition_contrast": "与直接使用单视图 3D 生成模型（输出在归一化空间、无尺度）相比，偏置小但多了一轮对齐优化"
+          },
+          {
+            "term": "形态一致（morphology-consistent）",
+            "definition_mechanism": "同一路段重复出现的同类设施（如多个同型号信号灯）被约束成一致的形状，而不是每次生成各长各的",
+            "definition_contrast": "与逐实例独立生成的「每个都不一样」相比，更适合做资产台账与实例检索"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://arxiv.org/abs/2612.26194",
+            "type": "paper"
+          }
+        ],
+        "date": "2026-12-17",
+        "notes": "事件日 2026-12-17（arXiv:2612.26194 v1，12-17T18:59Z 批次，属 12-18 报告日窗口）；12-18/12-19 两期未收，在 12-20 补录为 D 类（历史补录）。数字取自 arXiv 摘要页（Chamfer 0.1113→0.0767、macro 0.1382→0.0729、83.59%→96.49%、2,846 物体 10 类）；摘要后段被截断，未读全文。"
+      },
+      {
+        "item_id": "2026-12-20-D-003",
+        "category": "Research",
+        "title": "PAGE 提出「感知锚定生成」：用 Patch Anchoring 与 Anchor-Field Cross-Attention 把场景生成与三维重建用对应关系桥接（arXiv:2612.28724，12-17 批次）",
+        "one_line_judgment": "生成与重建长期分家——生成模型出新视角没有几何锚点，重建模型反过来依赖密集视图；PAGE 在两者之间加显式的锚点对应层，属于「生成先验喂给重建、重建几何约束生成」的融合路线，但本轮仅核对到标题与作者信息，正文细节有限。",
+        "ai_summary": "大白话：这条本站只核实到论文标题和基本登记信息——一篇叫 PAGE 的工作，主张把「AI 凭空生成新画面」和「从照片算三维结构」这两件事用一组锚点对应关系连起来，让生成出来的视角也有可靠的三维依据。由于原文摘要页面本轮没有取到完整正文，本站只做标题级登记，不写指标数字。",
+        "detailed_info": "据 arXiv 登记信息（本次仅取得标题：PAGE: Bridging Scene Generation and Reconstruction through Anchor-Guided Correspondences；arXiv:2612.28724，2026-12-17T18:59Z 批次，cs.CV）：从标题与已有摘要片段看，论文围绕「Perception-Anchored Generation（感知锚定生成）」提出两个组件——Patch Anchoring（补丁锚定）与 Anchor-Field Cross-Attention（锚点场交叉注意力），目标是用锚点引导的对应关系把场景生成与三维重建衔接起来。\n\n本轮未取到完整摘要与实验表格（arXiv API 摘要文本和 HTML 页均未在沙箱内拉取成功/未写入证据文件），因此本条不列任何定量指标，也不写作者名单与机构，仅作「12-17 批次中出现了一篇以此为题的工作」的登记，供后续追溯。",
+        "ai_comment": "第一，证据等级为最低：只核到标题与 arXiv 编号，未核到作者、机构、方法细节与任何数字；按照本站写作红线，不编造指标。本条定位为「发现性登记」而非情报结论。\n\n第二，价值判断：若论文如其标题所言把生成与重建通过锚点对应统一，那么在链条上可与本站的 2026-12-17-B-002（PNFSurf 投影法向场引导重建）、2026-12-18-B-001（Tripo H3.5）、2026-12-19-B-005（高德 ABot-World Studio 输出 3DGS）放在同一「生成-重建融合」谱系。但在此类论文大量以 2612.28xxx~29xxx 编号同批出现的情况下，单独登记一篇只有标题的论文信号极弱，建议下一轮复核摘要后再决定是否升格。\n\n第三，该盯：PAGE 的摘要、机构与是否有代码；该工作与同期 WorldAtlas/DeWM/SceneRoll 等同批次论文的引用关系。",
+        "key_facts": [
+          {
+            "metric": "论文编号与批次",
+            "value": "arXiv 2612.28724，2026-12-17T18:59Z 批次（cs.CV）",
+            "baseline": "—",
+            "condition": "arXiv 登记信息"
+          },
+          {
+            "metric": "方法组件（据标题）",
+            "value": "Patch Anchoring + Anchor-Field Cross-Attention，以「感知锚定生成」桥接场景生成与重建",
+            "baseline": "生成模型与重建模型通常分别训练",
+            "condition": "仅标题；正文未取得"
+          },
+          {
+            "metric": "定量指标",
+            "value": "本轮未取得（不列）",
+            "baseline": "—",
+            "condition": "—"
+          }
+        ],
+        "position_relation": "词库外（学术条目）。与同批 12-17 论文 WorldAtlas（2026-12-20-B-001）、以及未收录的 DeWM、SceneRoll、PhyState、CoWM 等世界模型方向同属一个投稿批次；与 2026-12-17-B-002（PNFSurf）、2026-12-18-B-001（Tripo H3.5）在「生成先验 + 几何锚定」上可比。",
+        "signal_strength": "弱",
+        "tags": [
+          "PAGE",
+          "感知锚定生成",
+          "Patch Anchoring",
+          "Anchor-Field Cross-Attention",
+          "场景生成",
+          "三维重建",
+          "arXiv"
+        ],
+        "terms": [
+          {
+            "term": "锚点引导的对应关系（anchor-guided correspondences）",
+            "definition_mechanism": "在生成图像与已知几何之间选取一组锚点像素/补丁建立对应，生成模型生成新视角时以这些对应为条件，从而保持与已有三维结构一致",
+            "definition_contrast": "与无条件的视角生成（只由文本/单图驱动）相比，多了来自重建的几何约束；与逐场景 NeRF/3DGS 优化相比，不依赖密集视点"
+          },
+          {
+            "term": "Anchor-Field Cross-Attention",
+            "definition_mechanism": "把锚点场作为 query/key 与生成特征做交叉注意力，将空间对应信息注入生成过程（据标题与方法命名推断，正文未核）",
+            "definition_contrast": "与标准 cross-attention（常以文本/图像 token 为条件）相比，以几何锚点场为条件"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://arxiv.org/abs/2612.28724",
+            "type": "paper"
+          }
+        ],
+        "date": "2026-12-17",
+        "notes": "事件日 2026-12-17（arXiv 2612.28724，12-17T18:59Z 批次）；本条仅为标题级登记：本轮未取到摘要正文/作者/指标，故任何定量字段空缺，只写可复核的 arXiv 编号与标题。归 D 类（历史补录）。"
+      },
+      {
+        "item_id": "2026-12-20-D-004",
+        "category": "Research",
+        "title": "Ouster 生态渠道解读「彩色即监督」：同期三篇研究（Learn from Color 蒸馏到无色 LiDAR、CMU Tartan* 109 小时、筑波/AIST LiV3R）把原生彩色点云变成训练监督信号，索亚称是 REV8 原生彩色平台的工程价值所在",
+        "one_line_judgment": "这是渠道商对 Ouster 彩色激光雷达的二次解读而非 Ouster 新事件，但它把三条研究串成一个完整叙事：彩色在采集端提供「免费」语义监督，部署端可以不带彩色——若成立，会改写彩色激光雷达的售卖方式。",
+        "ai_summary": "大白话：Ouster 激光雷达的代理商苏州索亚写了一篇科普式文章，说 2026 年底有三篇研究把「激光雷达自己带颜色」这件事变成了 AI 训练的好材料：让能看懂图像的大模型先在彩色点云上猜标签，再教会不带彩色、只用测距的那种雷达。再加上卡内基梅隆的 109 小时多模态数据集（主传感器就是 Ouster）和筑波大学拿 Ouster 数据微调的配准模型，索亚认为这说明 Ouster 新一代 REV8 雷达的「原生彩色」在工程上有用。",
+        "detailed_info": "据苏州索亚机器人（soyrobotics.com，Ouster 合作服务商）2026-12-18 10:13:16 文章《彩色即监督：Ouster 真彩多光谱，用色空同构破解标注瓶颈》（id=282）：文章称 2026 年底三篇相关研究把原生彩色变成了感知模型训练里的监督信号，为开放词表分割给出新思路。\n\n一、宾大 GRASP 与 Burro 的《Learn from Color, Deploy without it》（arXiv:2612.14063，本站 2026-12-20-D-001 另条）：基于 Ouster OS0-128 采集彩色点云，用彩色数据生成语义伪标签，再用残差角域规范化器统一不同雷达坐标分布，训练仅依靠几何信息（距离、反射率）推理的学生网络——训练用彩色当老师，部署不要彩色传感器。索亚提到配套代码开放、支持 Ouster 数据离线推理与 ROS 2 实时流。\n\n二、卡内基梅隆大学 Tartan* 数据集：累计 109 小时多模态采集，主传感器 Ouster OSDome-128，同步搭载 ZED X、毫米波雷达、红外与事件相机，覆盖室内、城市、越野、夜间，以 SLAM 轨迹与地面激光扫描构建真值底座。\n\n三、筑波大学与 AIST 的 LiV3R 模型：激光—视觉通用前馈配准，Ouster OS1-128 点云纳入微调数据（本站 2026-12-08-B-001 有 LiV3R 相关论文条目）。\n\n索亚结论：相机投影上色会带来标定误差与遮挡空洞，Ouster 原生采集做到「色空同构」，颜色与点云在物理层面对齐，伪标签质量更高，是 REV8 平台主推原生彩色的工程价值；索亚可提供 OS0/OS1/OS2、OSDome 与 REV7、REV8 平台方案。",
+        "ai_comment": "第一，来源属性：这是渠道商软文（结尾带产品推荐），不是 Ouster 官方发布，也不是新论文；收录理由只是它把「彩色即监督」链路的工程含义讲清楚，并给出 REV8 的销售语境。Tartan* 109 小时、LiV3R 的 OS1-128 细节为文章口径，本站未从 CMU/AIST 官方页面独立核实；LiV3R 论文本身本站 12-08 已有条目，注意其主题是「把 MapAnything 迁到 LiDAR」而非彩色监督。\n\n第二，「训练用彩色、部署无色」的商业含义需谨慎推演：如果部署端不需要彩色，那么彩色的价值集中在采集/数据工厂而非每台出货的雷达上——对 Ouster Rev8 主推原生彩色是双刃剑；反过来，如果伪标签质量真的显著优于相机投影着色，厂商有理由为数据采集车队单买彩色型号。\n\n第三，与同窗口条目关系：本条的 D-001 是论文本体（arXiv 12-08），本条是渠道解读（12-18）；两者数字（71.30/55.13/59.09% mIoU、五类 taxonomy）来自同一篇论文，不构成双源。该盯：Ouster 官方是否引用「彩色即监督」做市场叙事；CMU Tartan* 是否开放下载；车规雷达厂商是否公开采用同类蒸馏。",
+        "key_facts": [
+          {
+            "metric": "论文跨数据集 mIoU（与 D-001 同一篇）",
+            "value": "PandaSet 71.30%、GOOSE 55.13%、SemanticPOSS 59.09%",
+            "baseline": "—",
+            "condition": "共享五类 taxonomy，冻结模型；数字取自 arXiv 摘要"
+          },
+          {
+            "metric": "Tartan* 数据集规模",
+            "value": "109 小时多模态采集；主传感器 Ouster OSDome-128 + ZED X + 毫米波 + 红外 + 事件相机",
+            "baseline": "—",
+            "condition": "索亚文章口径，未独立核实"
+          },
+          {
+            "metric": "LiV3R 使用的数据",
+            "value": "Ouster OS1-128 点云纳入微调数据",
+            "baseline": "—",
+            "condition": "索亚文章口径"
+          },
+          {
+            "metric": "文章发布时间",
+            "value": "2026-12-18 10:13:16（id=282）",
+            "baseline": "—",
+            "condition": "soyrobotics.com 页面"
+          }
+        ],
+        "position_relation": "词库内 Ouster（w-com-ouster）；渠道商为苏州索亚。与 2026-12-20-D-001（Learn from Color 论文本体）为同一论文的渠道解读；与 2026-12-08-B-001（LiV3R）关联；与本站 2026-11 月以来 Ouster 14 条（含 11-04 前后财报、REV8 出货）处于同一「彩色/数字激光雷达」主题。",
+        "signal_strength": "弱",
+        "tags": [
+          "Ouster",
+          "索亚",
+          "REV8",
+          "原生彩色",
+          "彩色即监督",
+          "开放词表分割",
+          "Tartan",
+          "LiV3R",
+          "OSDome-128"
+        ],
+        "terms": [
+          {
+            "term": "色空同构（color-space isomorphism）",
+            "definition_mechanism": "激光雷达在同一物理测量里同时获得点的颜色与三维坐标，颜色与空间坐标同源对齐，不需外接相机标定",
+            "definition_contrast": "与相机投影上色（外参标定误差 + 遮挡空洞）相比，点级颜色更可靠；索亚称是 Ouster Rev8 主推原生彩色的工程价值"
+          },
+          {
+            "term": "Tartan*（CMU 多模态数据集）",
+            "definition_mechanism": "累计 109 小时多模态采集数据集，以 Ouster OSDome-128 为主传感器，同步 ZED X、毫米波雷达、红外、事件相机，以 SLAM 轨迹与地面激光扫描提供真值",
+            "definition_contrast": "与仅相机的 KITTI/nuScenes 等数据集相比，传感器模态更全（含半球形雷达与事件相机），侧重室内/越野/夜间多工况"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.soyrobotics.com/news/shownews.php?id=282",
+            "type": "news"
+          },
+          {
+            "url": "https://arxiv.org/abs/2612.14063",
+            "type": "paper"
+          }
+        ],
+        "date": "2026-12-18",
+        "notes": "事件日 2026-12-18（渠道商文章 2026-12-18 10:13:16）；属渠道商行业解读，非 Ouster 官方发布，按弱信号入 D 类（与 D-001 论文本体区分）。Tartan* 109 小时、LiV3R 使用 OS1-128 等为文章口径，未独立核实。"
       }
+    ]
+  }
   ];
 window.GLOSSARY_DEFAULTS = [
   {"term_id":"feed-forward-reconstruction","term":"前馈式重建","aliases":["feed-forward reconstruction","前馈重建"],"definition_mechanism":"一次前向推理直接输出场景表示或几何结果，无需逐场景迭代优化","definition_contrast":"与 NeRF 类逐场景训练路线不同，优势在速度，代价是细节与泛化边界","related_item_ids":["2026-10-28-A-001"],"first_seen_date":"2026-10-28"},
@@ -32414,5 +33344,6 @@ window.WATCHLIST_DEFAULTS = [
       "AI 工具"
     ],
     "enabled": true
-  }
-    ];
+  },
+  {"id": "w-com-xhumanoid", "type": "company", "name": "北京人形机器人创新中心（X-Humanoid）", "keywords": ["北京人形", "X-Humanoid", "北京人形机器人创新中心", "天轶", "天轶 3.0", "Pelican-VL", "Pelican-Unify", "TG-WGI", "天工", "慧思开物", "RoboMIND", "开物"], "region": "国内", "products": "通用人形机器人天工/天轶系列；具身智能模型 Pelican-VL / Pelican-Unify / TG-WGI；RoboMIND 开源数据集；慧思开物平台", "intro": "北京具身智能机器人创新中心（业界称「国家队」），2026-12-19 全球生态伙伴大会发布量产级轮式人形天轶 3.0（单臂 11 kg、MTBF 千小时级）与 Pelican-VL 3.0 / TG-WGI / Pelican-Unify 2.0 三项模型，并推出 5 年 30 亿元「共生计划」。", "founded": "未披露", "scale": "未披露", "website": "https://www.x-humanoid.com", "ai_summary": "一句话：国家队背景的人形机器人研发机构，既做本体（天工、天轶）也做「大脑与小脑」模型，12 月 19 日发布能进厂干活的轮式人形天轶 3.0 和三个模型，还说未来 5 年要投 30 亿元资源拉高校和企业一起干。", "categories": ["人形机器人", "具身智能", "世界模型", "VLA"], "enabled": true}
+];
