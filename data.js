@@ -32058,6 +32058,854 @@ window.allDailyData = [
           "notes": "日期口径：博客页面元数据 lastPublishedDate 为 2026-12-21T10:33:02Z，文章署名 Adam Hawkes 标注 Nov 27，版本号 26.11.27 → 版本发布于 11 月末；本条按博客更新/曝光日 2026-12-21 归档为 D 类补录，并列标注两种口径。功能清单取自 PFTrack 官方博客两篇；未找到第三方评测。"
         }
       ]
+    },
+    {
+      "report_id": "daily-2026-12-23",
+      "window_start": "2026-12-22T08:00:00+08:00",
+      "window_end": "2026-12-23T08:00:00+08:00",
+      "generated_at": "2026-12-23T21:00:00+08:00",
+      "summary": {
+        "window_takeaway": "12-22 的主线是「可编辑、可验证、可安全落地」三件事同时前推：腾讯混元 Hy World 3 把 8K 全景生成、单次前向 3DGS 重建与编程智能体摆放串成一条「可打开继续改」的 3D 生产线，与前一日的 World Labs Martel 同周落地；速腾聚创 Safety Airy 把 3D 激光雷达做成拿到 TÜV 莱茵 SIL 2 / PLd 认证的功能安全传感器；东阳光北京未来实验室用 8 相机 400Hz 裸手采集 + DexHOI（约 1100 万帧）+ SilHand（2–3.5 mm 顶点误差）补齐灵巧操作的高频数据基建。学术侧 12-21 傍晚的 arXiv 批次集中涌现世界模型持久记忆（Odyssey Atlas）、前馈 4D 驾驶重建（Driving-LRM）、在线动态 3DGS（CodecSplat）、开放词汇场景图（STORM）、稠密 BA 位姿（DMap）与物理可验证 Text-to-CAD（PhysCAD）。",
+        "direction": "技术方向：①生成与重建合并到同一条 3D 资产管线——Hy World 3 用生成全景打底、前向 3DGS 出场景、Hy3D 出带纹理网格、再由智能体在 Blender 里逐件摆放，交付物是「能单独移动一把椅子」的场景文件而非视频；②学术侧密集转向「持久 + 前馈 + 在线」：Atlas 用地图锚定记忆让重访时认出旧物体，Driving-LRM 用时空 BEV 解码器一次前向出 4D 高斯，CodecSplat 直接借视频编码器的运动矢量做在线高斯更新（不再依赖光流网络），STORM 把场景图从稠密融合改成以位姿为锚的拓扑记忆 + 原位 VLM 重检测。产业方向：传感器厂商开始卖「认证」而非「参数」——Safety Airy 同时给出 96 线点云、270°×90°、30 m@10% 与 TÜV 莱茵 EN ISO 13849 PLd / IEC 61496 Type 3 型式认证，目标场景是无人叉车、AGV 等与人共处的工业环境；数据侧从「戴手套 30Hz」升级为「裸手多视角 400Hz」，时间分辨率提约 13 倍。",
+        "academic_vs_industry": "产业与学术双侧同温、学术条数更多：本窗口收录 10 条，产业 3 条（Hy World 3、Safety Airy、东阳光 XS01/DexHOI/SilHand）、学术 6 条（DMap、PhysCAD、Atlas、Driving-LRM、CodecSplat、STORM）、公司公告 1 条（中海达控股股东协议转让补充协议二）；前一日 12-21 傍晚的 arXiv cs.CV/cs.RO 批次落在 12-22 08:00 之后的时间窗口内，是本窗口学术条目密集的原因。产业发布（Hy World 3 的 Hy3D 网格、SilHand ICLR 2027 论文）与 arXiv 工作同源，仍是「先论文、再产品」的节奏；严格量化指标（ETH3D AUC@1 88.6%、Strict Static Pass 78.5% vs 60.0%、重访识别 77%）均为作者自报，尚未见第三方复现。",
+        "remember_one_thing": "值得记住：Hy World 3 的交付物是「场景文件」而不是「一段视频」——8K 全景 → 前向 3DGS → Hy3D 带纹理网格 → 编程智能体摆放 → Blender 里可单独移动单件物体，且几何评分在五个维度里排最低，说明「可编辑」正在取代「几何精度」成为世界模型的第一卖点；同一天速腾把 3D 激光雷达做成了带 TÜV 认证的 SIL 2 功能安全件，东阳光用 400Hz 裸手数据补齐了灵巧操作的数据缺口。"
+      },
+      "items": [
+        {
+          "item_id": "2026-12-23-A-001",
+          "category": "Research",
+          "title": "腾讯混元发布世界模型 Hy World 3：8K 全景起底、一次前向重建 3DGS，编程智能体把单件物体拆成网格可在 Blender 单独挪动",
+          "one_line_judgment": "世界模型的交付物从「能漫游的视频」换成「能拆、能改的 3D 场景」：Generator 出 8K 全景与新视角，Reconstructor 前馈出 3DGS，Composer 交给 Hy3D 生成带纹理网格并由编程智能体摆放——把生成式世界接回游戏与仿真资产管线。",
+          "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80",
+          "ai_summary": "大白话：你给一段文字或一张图，它先画出一张 8K 的全景大图，再算出能走进去、能转镜头看的三维房间；房间里的椅子会被单独拆出来变成真正的 3D 模型，可以像挪积木一样搬到别处，不用把整个房间重做一遍。",
+          "detailed_info": "事件日 2026-12-22：腾讯混元当日在 X 及混元 3D 平台发布 Hy World 3，技术报告 arXiv:2612.34622（《Hy-World 3: Towards High-Resolution, Large-Scale, and Editable 3D Worlds Generation》，12-21 12:07 UTC 提交）写明三个互补模块。\n\nGenerator 用文字、单张/多张参考图或全景图生成 8K 全景，并在高斯、深度图与相机参数条件下合成透视与全景新视角；它把预训练视频扩散模型的时序 RoPE 换成由每帧 6 自由度相机位姿推出的 camera-indexed RoPE，官方与媒体称即使相隔数百帧也能认出此前见过的视角，中文媒体称内部测试连续生成超过 1200 帧。Reconstructor 一次前向计算产出初始 3D 高斯场景，再以修复后的全景图为参照优化以减少模糊和重影。\n\nComposer 把前景物体与背景分离，用旗下 3D 生成模型 Hy3D 为物体生成带纹理网格，再由编程智能体结合多视角调整摆放、防止穿模；官方演示是在 Blender 里直接移动一把椅子而无需重建整个房间。另支持「白盒参考」：先用简单几何体摆出墙体、通道与家具布局，再环境生成与编辑组合。\n\n可用性：目前是 3d.hunyuan.tencent.com/sceneTo3D 的在线工具加 5 个可玩网页小游戏演示；未公布权重、代码、许可、API 或定价（AI Tamer 核实口径）。中文媒体转述的项目页案例称 Hy World 3 + Hy3D + Hy4 做一款射击小游戏合计费用低于 20 元，属单个案例官方口径，未给拆分明细。",
+          "ai_comment": "第一，这是混元世界模型路线的第一次「收口」：此前的 WorldMirror 3（12-18 论文，前馈重建）与 Hy4（770B，Blender/CAD 操作）各是重建与操作工具，Hy World 3 把「生成—重建—编辑」串成一条链，并明确把输出对齐到 Blender 这类既有 3D 软件，而不是再造一个封闭的漫游播放器。\n\n第二，要打折扣的部分：第三方人工评测偏好（称优于 Marble 1.1-Plus 与 Hy-World 2.1）与「连续 1200 帧」均为腾讯单方或二手口径，评测样本与评分细项未公开；作者在报告中自陈几何质量是五个维度里评分最低的一项，也是主要改进目标。可单独编辑的前提是物体已被成功分离并生成网格，场景大面积改动仍要回到 Generator。\n\n第三，该盯的指标：是否开放权重或 API 及定价；分离物体的网格拓扑与 UV 能否直接进 Unreal/Unity；多视角拼接的几何一致性与单场景生成耗时、显存。与 World Labs Martel（12-21 发布，体素几何 + PBR，纯研究、无 API）是前后脚的两条路线对照：Martel 原生在 3D 空间生成，Hy World 3 从全景图像出发再重建。",
+          "key_facts": [
+            {
+              "metric": "全场景输入支持",
+              "value": "4 类输入：文字、单/多张参考图、全景图、白盒布局参考",
+              "baseline": "上一代 Hy-World 2 以图像/视频式探索为主",
+              "condition": "官方项目页与 arXiv:2612.34622 技术报告口径"
+            },
+            {
+              "metric": "起始全景分辨率",
+              "value": "8K",
+              "baseline": "视频式世界模型通常在 720p–1080p 逐帧生成",
+              "condition": "腾讯官方口径；全景实际像素未披露"
+            },
+            {
+              "metric": "视角记忆编码",
+              "value": "camera-indexed RoPE，按每帧 6 自由度相机位姿编码",
+              "baseline": "视频扩散模型的时序 RoPE（按帧序）",
+              "condition": "技术报告与媒体解读；内部测试连续生成超 1200 帧为中文媒体口径，未经第三方复现"
+            },
+            {
+              "metric": "重建方式",
+              "value": "一次前向计算生成初始 3D 高斯场景，再以修复后的全景图优化",
+              "baseline": "WorldMirror 3 的前馈重建但不含生成与编辑模块",
+              "condition": "官方口径"
+            },
+            {
+              "metric": "编辑链路",
+              "value": "前景/背景分离 → Hy3D 生成带纹理网格 → 编程智能体多视角调位 → 导出 Blender",
+              "baseline": "此前 AI 生成 3D 场景为整体输出，改一处需重做",
+              "condition": "仅对已分离对象有效；未公布导出格式清单"
+            }
+          ],
+          "position_relation": "词库内「腾讯混元（Hunyuan）」条目的核心事件，直接接续 2026-12-22-D-001（WorldMirror 3 前馈重建）与 2026-12-22-A-001（World Labs Martel，同日前后发布）：前者是纯生成模型、无 API，后者依赖混元自家重建技术做「场景底座」。与 2026-12-16-B-001（阿里 HappyOyster 1.5 实时世界模型）、2026-11-25-A-003（高德 ABot-World 0.5）形成「可交互视频流 vs 可编辑 3D 资产」两条交付路线。",
+          "signal_strength": "强",
+          "tags": [
+            "Hy World 3",
+            "腾讯混元",
+            "世界模型",
+            "3DGS",
+            "3D 编辑",
+            "编程智能体",
+            "Blender",
+            "Hy3D",
+            "全景生成",
+            "camera-indexed RoPE"
+          ],
+          "terms": [
+            {
+              "term": "camera-indexed RoPE",
+              "definition_mechanism": "把视频扩散模型里按帧序号加的位置编码，改成按每帧相机的 6 自由度位姿（位置+朝向）生成，让模型在同一空间位置重新出现时能调出相同编码，从而认出此前见过的视角",
+              "definition_contrast": "与时序 RoPE 按时间先后区分帧不同，相机索引编码把「记忆」绑定到空间位置；但位姿估计误差会直接传导进视角一致性"
+            },
+            {
+              "term": "编程智能体 Composer",
+              "definition_mechanism": "由智能体写脚本直接操作 3DGS 场景，按用户需求完成拆分组件、替换 3D 资产、调整摆放，并调用 Hy3D 生成的网格资产共同建模",
+              "definition_contrast": "与人工在建模软件里逐个拖拽不同，它把自然语言需求转成对场景的编辑操作；前提是物体已被成功分离与重建为网格"
+            },
+            {
+              "term": "白盒参考生成",
+              "definition_mechanism": "先用简单几何体摆出墙体、通道与家具的相对位置作为结构约束，再交给模型依据规划描述生成环境，自渲染深度图约束新视角",
+              "definition_contrast": "与直接用单张照片条件生成不同，白盒约束能控制大尺度布局，但牺牲了照片级的纹理先验"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://3d-models.hunyuan.tencent.com/world/",
+              "type": "official"
+            },
+            {
+              "url": "https://3d.hunyuan.tencent.com/sceneTo3D",
+              "type": "official"
+            },
+            {
+              "url": "https://arxiv.org/abs/2612.34622",
+              "type": "paper"
+            },
+            {
+              "url": "https://aitamer.news/posts/tencent-hunyuan-hy-world-3-editable-3d-world-model",
+              "type": "news"
+            },
+            {
+              "url": "https://tech.ifeng.com/c/8z4HLIydNC7",
+              "type": "news"
+            },
+            {
+              "url": "https://news.qq.com/rain/a/20261222A0EQXH00",
+              "type": "news"
+            }
+          ],
+          "date": "2026-12-22",
+          "notes": "事件日 2026-12-22（腾讯混元当日在 X 发布并上线 3d.hunyuan.tencent.com/sceneTo3D；arXiv:2612.34622 于 12-21 12:07 UTC 提交，落在同一窗口）。第三方人工评测偏好与「连续 1200 帧」「某款射击游戏合计费用低于 20 元」均为官方或媒体转述口径，未取得独立复测。与 2026-12-22-D-001（WorldMirror 3）为不同成果：本条为世界模型 Hy World 3，不重复收录重建论文。"
+        },
+        {
+          "item_id": "2026-12-23-A-002",
+          "category": "Hardware",
+          "title": "速腾聚创发布 3D 安全激光雷达 Safety Airy 并批量交付：96 线 SIL 2 安全点云、270°×90° 视场、64.8 万点/秒，获 TÜV 莱茵功能安全认证",
+          "one_line_judgment": "工业安全激光雷达从「单平面 2D 安全扫描」跨到「类半球 3D 安全点云」：一颗同时做安全防护、导航与避障，替代「安全雷达 + 导航雷达」双器件组合，把高门槛的功能安全市场变成机器人激光雷达的新增量。",
+          "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80",
+          "ai_summary": "大白话：工厂里的无人叉车和移动机器人原来要装两只「眼睛」——一只平着扫一条线专门防撞人（安全雷达），另一只负责看路导航（普通 3D 雷达）。速腾聚创把两只合成一只：它能像半球一样上下左右看，一次扫出 96 条线的安全点云，还拿到了德国莱茵的安全认证——过了认证的器件才允许用在需要保护人身安全的严苛场所。",
+          "detailed_info": "事件日 2026-12-22：RoboSense 速腾聚创（2498.HK）正式发布并开启批量交付 Safety Airy，官方称其为全球首款通过 TÜV 莱茵功能安全认证的 3D 安全激光雷达。认证口径：已获 TÜV 莱茵总部颁发的 EC 型式检验证书，满足 EN IEC 61496 Type 3、EN ISO 13849 PL d/Cat. 3、EN 61508 SIL 2；官方称产品还可用于 EN 62061: 2021+A1: 2024 规定的最高 SIL 2 场景。\n\n规格（取自速腾官网产品页）：270°×90° 水平/垂直 3D 视场；96 线 SIL 2 合规安全点云；每秒 64.8 万点高清点云；测距 30 m@10% 反射率；最小检测分辨率 20 mm；产品高度 67.5 mm；保护距离最高 6.9 m，官方称是主流 2D 安全激光扫描仪的两倍以上。架构上采用双通道冗余，两条通道独立运行、相互监测，单一故障不致安全功能丧失；具备脏污检测自诊断。\n\n对照口径：官方称传统 2D 安全激光雷达仅 1 线点云满足 SIL 2。定位为「立体防护＋建图导航＋避障三合一」，适配无人叉车、AGV/AMR、轮式人形与复合机器人，以及智慧港口、工业安全区固定防护。报道称速腾聚创将携该产品亮相 CES 2027（2027-01-06 至 09，拉斯维加斯北馆 N233），并称截至发布已「批量交付客户」，未披露客户名称与数量。",
+          "ai_comment": "第一，这条新闻的含金量在「认证」而不在「线数」：工业安全器件要靠第三方型式检验才准入，拿到 EC 型式检验证书意味着速腾从「导航雷达供应商」变成「安全链器件供应商」，后者单价与毛利结构不同，但也要通过整机厂的安全设计与文件审计（官方称输出 150 份以上安全文件）。\n\n第二，要打折扣的部分：所有参数与「全球首款」「业内认证等级最高」均为厂商单一来源，未取得 TÜV 莱茵公开证书编号核对；6.9 m 保护距离对应的反射率、目标尺寸检测能力与响应时间未披露；「批量交付」没有数量。文中引用的 OFweek/GGII「2026 年第一季度工业 3D 激光雷达销量全球第一」属旧口径。\n\n第三，该盯的指标：后续财报中「机器人及其他」与工业安全产品的收入拆分；是否进入一线叉车/AGV 整机厂 BOM；与 SICK、Hokuyo、Keyence 等 2D 安全扫描仪厂商及国产安全激光雷达的认证进度对比。SIL 2/Type 3 只是功能安全体系的中档，部分高风险场景仍需 SIL 3，这既是护城河也是天花板。",
+          "key_facts": [
+            {
+              "metric": "安全线数",
+              "value": "96 线 SIL 2 合规安全点云",
+              "baseline": "传统 2D 安全激光雷达仅 1 线满足 SIL 2",
+              "condition": "速腾官方口径；中文媒体转述"
+            },
+            {
+              "metric": "立体视场角",
+              "value": "270°×90°（水平×垂直）",
+              "baseline": "2D 安全激光雷达为单平面扫描",
+              "condition": "官方产品页"
+            },
+            {
+              "metric": "测距与点频",
+              "value": "30 m@10% 反射率；64.8 万点/秒",
+              "baseline": "2D 安全扫描仪典型 4–8 m 级",
+              "condition": "官方产品页；未给其他反射率档位结果"
+            },
+            {
+              "metric": "保护距离",
+              "value": "最高 6.9 m",
+              "baseline": "主流 2D 安全激光扫描仪的两倍以上",
+              "condition": "官方口径，未披露检测目标尺寸与响应时间"
+            },
+            {
+              "metric": "功能安全认证",
+              "value": "TÜV 莱茵 EC 型式检验：EN IEC 61496 Type 3、EN ISO 13849 PL d/Cat. 3、EN 61508 SIL 2",
+              "baseline": "此前鲜见 3D 激光雷达通过功能安全认证",
+              "condition": "厂商公告；需以 TÜV 公开记录复核"
+            }
+          ],
+          "position_relation": "词库内「速腾聚创」条目。与既有条目的机器人激光雷达（Airy/Fairy 系列等）同属增量部件线，本条把该系列首次推进到功能安全场景；与此前收录的速腾 × BitRobot RoboCap LiDAR-100 操作数据集分属「数据服务」与「安全器件」两条线。与词库内禾赛、Livox、万集、Ouster 等「导航雷达」厂商形成品类区隔：安全器件按 IEC 61496/ISO 13849 体系认证，是最难被低价替代的一段。",
+          "signal_strength": "中",
+          "tags": [
+            "速腾聚创",
+            "RoboSense",
+            "Safety Airy",
+            "安全激光雷达",
+            "SIL 2",
+            "TÜV 莱茵",
+            "功能安全",
+            "3D 点云",
+            "无人叉车",
+            "AGV",
+            "工业安全"
+          ],
+          "terms": [
+            {
+              "term": "功能安全 SIL 2 / PL d",
+              "definition_mechanism": "SIL 2 是 IEC 61508 对安全相关电气系统的中档完整性等级，PL d 是 ISO 13849 对应的性能等级；要求双通道冗余、自诊断与受控的故障响应时间",
+              "definition_contrast": "与普通「车规/IP 防护」不同，功能安全认证审查的是「系统失效时能否安全停机」，需第三方型式检验与完整安全文件，周期以年计"
+            },
+            {
+              "term": "2D 安全激光扫描仪",
+              "definition_mechanism": "只在一个水平面内旋转扫描的单平面安全激光雷达，在设备周围画出一道平面保护区，检测人腿等是否进入，按 IEC 61496-3 认证",
+              "definition_contrast": "其根本盲区是只扫一个平面：悬空伸出的货架、手臂、细杆检测不到；3D 安全点云把保护区扩成类半球体积，但需重新定义检测分辨率与响应时间"
+            },
+            {
+              "term": "双通道冗余",
+              "definition_mechanism": "同一条检测链路由两条独立通道并行实现并相互比对，一侧失效时另一侧仍可触发安全输出",
+              "definition_contrast": "与单通道靠软件看门狗的普通雷达不同，冗余架构是功能安全认证的硬件前提，也抬高了成本与体积"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.robosense.ai/en/IncrementalComponents/SafetyAiry",
+              "type": "official"
+            },
+            {
+              "url": "https://news.qq.com/rain/a/20261222A0B80I00",
+              "type": "news"
+            },
+            {
+              "url": "https://finance.sina.cn/2026-12-22/detail-inkeyxxw0938568.d.html",
+              "type": "news"
+            },
+            {
+              "url": "https://m.10jqka.com.cn/20261222/c683139608.shtml",
+              "type": "news"
+            },
+            {
+              "url": "https://www.163.com/tech/article/LEP1KFAP00098IEO.html",
+              "type": "news"
+            }
+          ],
+          "date": "2026-12-22",
+          "notes": "事件日 2026-12-22（速腾聚创当日发布并宣布批量交付；官网产品页同步上线）。参数与「全球首款」「最高等级」均为厂商单一来源，未获得 TÜV 莱茵证书编号与检测报告；「6.9 m」「两倍以上」为官方对比口径，未说明 2D 对照机型。"
+        },
+        {
+          "item_id": "2026-12-23-A-003",
+          "category": "Dataset",
+          "title": "东阳光北京未来实验室发布 XS01 裸手高频采集平台、DexHOI 数据集与 SilHand 重建算法：8 相机 400Hz，272 段序列约 1100 万帧，毫米级手部重建",
+          "one_line_judgment": "灵巧操作数据供给从「戴手套 30Hz」转向「裸手多视角 400Hz」：把时间分辨率提 13 倍、把重建精度从厘米级压到毫米级，并用仅合成数据训练的 SilHand 证明真实场景可直接迁移，补齐具身智能高频示范数据的基础设施。",
+          "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80",
+          "ai_summary": "大白话：机器人很难学会「转笔」这种细碎动作，因为普通摄像头每秒拍 30 张，手指和笔的接触一眨眼就变了，重建出来的手还常常穿模（笔穿进手掌）。东阳光的实验室用 8 台相机每秒拍 400 张、手上什么都不戴，再用一套只靠人工合成图片练出来的算法把每根手指的位置还原到误差两三毫米，并放出了 1100 万帧的「转笔教材」让机械手去学。",
+          "detailed_info": "事件日 2026-12-22：东阳光光谷东智控股旗下的东阳光北京未来实验室（HEC Future Lab）发布多相机人手-物体交互采集系统 Xapture Studio 01（XS01），同步推出数据集 DexHOI 与多视角三维重建算法 SilHand，实验室官网、公众号与证券日报、湖北日报当日报道。\n\n采集侧：XS01 由 8 台同步 RGB 相机组成（7 台外部视角 + 1 台头戴第一视角），采集频率 400Hz（帧间隔 2.5ms），单相机分辨率 1920×1440；纯视觉、不戴数据手套、不贴标记点，手部无需逐人标定。\n\n算法侧：SilHand 论文《Hand in Silhouette: Synthetic-to-Real Multi-View Hand Reconstruction via Binary Masks》（arXiv:2611.16339，11-12 提交）用二值手部掩码与相机几何由假设投影查询、融合掩码-射线证据，不直接依赖 RGB 纹理；训练集为 4.68 万个抓取姿态与 6 万个自由手样本的合成数据，标注 ICLR 2027。官方称在 5 个真实基准上平均顶点误差 2.07–3.52 mm，较基线降低 49.2%–63.4%。\n\n数据与验证：DexHOI（arXiv:2611.39826，11-29 提交）覆盖 16 名参与者、30 种物体、17 类任务、272 段序列、约 1100 万帧（论文摘要写 11 million frames），含抛接、转笔、拧螺母、海绵块弹拨；团队在 Wuji Hand 2 与 Sharpa Wave W01 两款灵巧手上做仿真转笔学习，400Hz 示范训练的策略跟踪成功率分别为 92.36% 与 90.52%。",
+          "ai_comment": "第一，亮点是「时空双压」：fm 之前的灵巧操作数据要么戴手套限频、要么第一视角视频厘米级误差，XS01+SilHand 把 400Hz 采集与毫米级重建绑在一起，使「笔穿手」这类不符合物理的伪数据明显减少，这正是交叉手-物接触任务能否学得动的关键。\n\n第二，要打折扣的部分：2.07–3.52 mm 是在「参考手渲染掩码」输入下的口径（论文摘要），其真实环境的 Mask 质量（遮挡下自动分割）会拉低精度，论文未给端到端掩码误差；92.36%/90.52% 是仿真环境结果，非真机。该实验室隶属上市公司东阳光（持股平台为光谷东智控股），发布稿带有产业推广性质，但论文、项目页可以独立核对。\n\n第三，该盯的指标：DexHOI 是否开放公开下载及许可条款；SilHand 代码是否开源；在遮挡、手-物接触黏连时的掩码鲁棒性；以及这套「可标准化复制的采集能力」会不会做成对外销售的服务或硬件。可比对象：Shadow/Sharpa 等灵巧手厂自采数据、以及本站已收录的 RoboCap LiDAR-100 等激光真值操作数据。",
+          "key_facts": [
+            {
+              "metric": "采集系统",
+              "value": "8 台同步 RGB（7 外 + 1 头戴第一视角），400Hz，1920×1440，帧间隔 2.5 ms",
+              "baseline": "常见 30Hz 示范数据，帧间隔约 33 ms",
+              "condition": "官网与论文口径"
+            },
+            {
+              "metric": "SilHand 精度",
+              "value": "五个真实基准平均顶点误差 2.07–3.52 mm，较基线降低 49.2%–63.4%",
+              "baseline": "部分第一视角手部重建方法为厘米级误差",
+              "condition": "论文摘要口径，使用参考手渲染的二值掩码输入"
+            },
+            {
+              "metric": "训练数据",
+              "value": "合成手部数据：46.8k 抓取姿态 + 60k 自由手样本，无需真实数据微调",
+              "baseline": "依赖真实采集数据微调的方法",
+              "condition": "arXiv:2611.16339 摘要与官方稿"
+            },
+            {
+              "metric": "DexHOI 规模",
+              "value": "16 人 × 30 物体 × 17 类任务 × 272 段序列 × 约 1100 万帧",
+              "baseline": "此前高速手-物交互数据集覆盖有限",
+              "condition": "官方稿「约 1100 万帧」，论文摘要写 11 million frames"
+            },
+            {
+              "metric": "机器人学习验证",
+              "value": "Wuji Hand 2 / Sharpa Wave W01 转笔仿真跟踪成功率 92.36% / 90.52%",
+              "baseline": "低频（30Hz 等）示范训练的策略物体状态奖励更低",
+              "condition": "官方口径，为仿真结果，非真机"
+            }
+          ],
+          "position_relation": "词库外新主体（东阳光北京未来实验室 / HEC Future Lab），本条同步加入 WATCHLIST_DEFAULTS。与本站已收的 RoboCap LiDAR-100（带激光真值的操作数据）互补：后者给真值传感器，本条用纯视觉做到高速与毫米级；与本站收录的 Humanoid World 等 3DGS 仿真场景基准分属「动作数据」与「场景环境」两端。同属具身智能的数据层基础设施，与词库内「原力无限」（隐式世界模型）路线互为「数据 vs 模型」。",
+          "signal_strength": "强",
+          "tags": [
+            "东阳光",
+            "HEC Future Lab",
+            "Xapture Studio 01",
+            "XS01",
+            "DexHOI",
+            "SilHand",
+            "手部重建",
+            "灵巧操作",
+            "400Hz",
+            "数据集",
+            "ICLR 2027",
+            "裸手采集"
+          ],
+          "terms": [
+            {
+              "term": "裸手多视角采集",
+              "definition_mechanism": "不贴标记点、不戴手套，由多台同步相机从外部与第一视角同时拍摄，标定只针对一套固定相机系统而无需针对每位参与者做穿戴标定",
+              "definition_contrast": "与数据手套/动捕标记方案相比动作更自然、采集流程更统一；代价是依赖后处理重建精度与遮挡处理"
+            },
+            {
+              "term": "SilHand（以轮廓/二值掩码为输入的跨视角手部重建）",
+              "definition_mechanism": "把 3D 手部假设投影到各视角，查询并融合掩码与相机射线的一致性证据来反推姿态与形状，而不是直接从 RGB 纹理提特征",
+              "definition_contrast": "与 RGB 特征 lifting 方法不同，掩码对合成与真实图像的域差异不敏感，因而可用纯合成数据训练；但掩码质量会直接影响结果"
+            },
+            {
+              "term": "高频示范数据",
+              "definition_mechanism": "以 400Hz 记录人手机械与接触状态，为强化学习策略提供接触切换、物体运动等高时间分辨率信息",
+              "definition_contrast": "与 30Hz 常规视频不同，能保留毫秒级接触变化，使转笔等高速动作的策略学习成功率显著提升（本结果在仿真中）"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.futurelab.hec.cn/en/news/dexhoi/",
+              "type": "official"
+            },
+            {
+              "url": "https://www.futurelab.hec.cn/en/products/dexhoi/",
+              "type": "official"
+            },
+            {
+              "url": "https://arxiv.org/abs/2611.16339",
+              "type": "paper"
+            },
+            {
+              "url": "https://arxiv.org/abs/2611.39826",
+              "type": "paper"
+            },
+            {
+              "url": "https://dexhoi27.github.io/",
+              "type": "paper"
+            },
+            {
+              "url": "http://www.zqrb.cn/gscy/gongsi/2026-12-22/A179793056550uffman6.html",
+              "type": "news"
+            },
+            {
+              "url": "https://news.hubeidaily.net/pc/c_6290043.html",
+              "type": "news"
+            }
+          ],
+          "date": "2026-12-22",
+          "notes": "事件日 2026-12-22（实验室官网新闻页标注 Published December 22, 2026；公众号 13:03 发布；证券日报、湖北日报同日报道）。论文 arXiv:2611.16339（SilHand）与 2611.39826（DexHOI）分别于 11-12、11-29 提交，属提前公开的方法/数据集，本次为厂商集中发布与报道。帧数两口径：官方稿「约 1100 万帧」与论文摘要「11 million frames」基本一致。0.xx 指标为论文/官方口径，未做独立复现。"
+        },
+        {
+          "item_id": "2026-12-23-B-001",
+          "category": "Research",
+          "title": "ETH 苏黎世等提出 DMap：冻结多视角主干提稠密对应 + 规则视图图上的稠密光束法平差，ETH3D 相对位姿 AUC@1° 达 88.6%，ICLR 2027",
+          "one_line_judgment": "把「深度回归丢亚像素精度」与「经典优化难扩展」之间的缝补上：不做点轨合并、直接在规则像素网格上并行边缘化百万级深度变量，让前馈基础特征与经典几何精度取长补短。",
+          "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80",
+          "ai_summary": "大白话：让 AI 估算照片拍在哪里（相机位姿）和场景长什么样，现在有两条路——神经网络一步出结果但比较粗，或者像传统测绘软件那样反复优化、精度高但慢。这篇论文的做法是让冻结的神经网络只负责提特征，然后用一套很快的「稠密平差」在整齐的像素网格上直接优化深度，既不慢精度又高。",
+          "detailed_info": "事件日 2026-12-21 18:50 UTC 提交（arXiv:2612.35478，ICLR 2027 会议论文）：作者为 ETH Zurich CVG 的 Xudong Jiang、Philipp Lindenberger、Paul-Edouard Sarlin、Silvano Galliani、Christoph Vogel、Sunghwan Hong 与 Marc Pollefeys。\n\n方法：DMap 将冻结的多视角主干潜特征解码成稠密多视图对应（先粗特征匹配、再局部卷积细化，逐视图表示计算被复用）；它抛弃「非规则点轨 + 启发式 Track 合并」的经典流程，改为在规则视图图上以规则 2D 像素网格做稠密光束法平差：把光轨锚定到源射线，不经关键点量化与轨迹合并，百万级深度变量可在毫秒级并行边缘化。\n\n论文摘要称：在无序（ETH3D、Texture-Poor）与顺序（TUM RGB-D、ETH3D-SLAM）基准上达到 SOTA 精度，ETH3D 相对位姿 AUC@1° 提升至 88.6%。摘要同时承认前一类纯回归模型「全局鲁棒但属信息瓶颈」、经典优化「亚像素精度但无法扩展到稠密对应」。",
+          "ai_comment": "第一，这是方法论味道很浓的一篇：前馈基础模型与 SfM/BA 之间的界线正在溶解，DMap 选择「冻结特征 + 可推理的几何优化」，与本站此前收录的「边缘对齐位姿优化」（ETH3D AUC@1 由 23.1 升到 86.4）、Refin3R「SfM 稀疏点灌回前馈重建」属于同一波浪潮——不让网络替代几何，而是让几何补上网络的最后一层。\n\n第二，要打折扣的部分：目前只有摘要级信息与 ICLR 2027 录用注记，未读全文；摘要只说「在基准上 SOTA」，未给其他基准的具体数字与速度对比；论文给出的代码地址 github.com/cvg/dmap 在本次核查时返回 404（尚未公开）。\n\n第三，该盯的指标：代码是否放出；在百万级图像大场景的扩展性；相对 VGGT 类纯前馈方法慢多少；以及该团队（Marc Pollefeys 组）是否有产品化动作。",
+          "key_facts": [
+            {
+              "metric": "核心方法",
+              "value": "冻结多视角主干 + 规则像素网格上的稠密 BA，毫秒级并行边缘化百万级深度变量（20 行摘要内）",
+              "baseline": "经典 SfM 靠非规则点轨与启发式合并，前馈模型直接回归导致信息瓶颈",
+              "condition": "arXiv 摘要口径"
+            },
+            {
+              "metric": "ETH3D 相对位姿 AUC@1°",
+              "value": "88.6%",
+              "baseline": "前馈网络回归类方法（摘要未逐项列出）",
+              "condition": "论文摘要"
+            },
+            {
+              "metric": "覆盖基准",
+              "value": "无序：ETH3D、Texture-Poor；顺序：TUM RGB-D、ETH3D-SLAM",
+              "baseline": "仅限单一场景类型的前馈模型",
+              "condition": "论文摘要"
+            },
+            {
+              "metric": "发表",
+              "value": "ICLR 2027 会议论文，arXiv:2612.35478",
+              "baseline": "无",
+              "condition": "arXiv 注释；v1 提交 2026-12-21 18:50 UTC"
+            }
+          ],
+          "position_relation": "学术条目，词库外（未新增主体）。与本站 2026-12-15-A-003（ETH/Graz 边缘对齐位姿优化：VGGT-Ω ETH3D AUC@1 23.1→86.4）、-focused 2026-11-19-A-003（Refin3R）构成「前馈 + 几何优化」系列；与 2026-12-12-A-001 等 3DGS 调度类论文呼应。与词库内 ETH 相关合作者 Marc Pollefeys（曾在 Quantel/EE 提及）无直接词条对应，本条不新增公司。",
+          "signal_strength": "中",
+          "tags": [
+            "DMap",
+            "ETH Zurich",
+            "稠密匹配",
+            "光束法平差",
+            "相对位姿",
+            "ETH3D",
+            "ICLR 2027",
+            "前馈式重建",
+            "SfM"
+          ],
+          "terms": [
+            {
+              "term": "稠密光束法平差（Dense BA）",
+              "definition_mechanism": "同时对密集像素级的对应关系与相机位姿、深度做联合优化，而不是只优化稀疏关键点",
+              "definition_contrast": "与经典稀疏 BA 相比利用全部像素测量、精度更高；难点在变量规模大、必须并行化"
+            },
+            {
+              "term": "冻结主干 + 轻量解码",
+              "definition_mechanism": "把预训练多视角主干（如 VGGT 类）的输出特征冻结，只用它提取多视图稠密对应，再由后面的几何优化承担精度",
+              "definition_contrast": "与端到端微调大模型相比省算力、保留亚像素几何约束；代价是精度仍受限于冻结特征的质量"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://arxiv.org/abs/2612.35478",
+              "type": "paper"
+            },
+            {
+              "url": "https://github.com/cvg/dmap",
+              "type": "official"
+            }
+          ],
+          "date": "2026-12-21",
+          "notes": "事件日 2026-12-21（arXiv API 显示 v1 于 2026-12-21T18:50 UTC 提交，落在 2026-12-22 08:00 至 12-23 08:00 的窗口内；按论文日期归入报告日 12-23）。仅摘要级情报；代码仓库本次访问为 404。所有数字来自摘要与 arXiv 注释。"
+        },
+        {
+          "item_id": "2026-12-23-B-002",
+          "category": "Research",
+          "title": "PhysCAD 把「站不站得住」接进 Text-to-CAD：有限元仿真给偏好优化打分，1200 条测试 prompt 严格静力通过率 78.5%（SFT 为 60.0%）",
+          "one_line_judgment": "Text-to-CAD 的评测从「能不能跑、像不像」推进到「能不能经受静力载荷」：同一条管线既是基准又是训练信号，用不可微的有限元结果做 DPO，让生成的参数化模型能进入仿真工作流。",
+          "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80",
+          "ai_summary": "大白话：让 AI 根据一句话生成 3D 零件模型，以前只看它「画得对不对、代码能不能跑」，不管这零件受力会不会断。新方法把「拿去电脑里做受力仿真、看它会不会被压变形或断掉」直接当成打分标准，再用这个分数教 AI 挑出更结实的模型。",
+          "detailed_info": "事件日 2026-12-21 16:03 UTC 提交（arXiv:2612.35089，题为 PhysCAD: physics-grounded text-to-CAD benchmarking and preference optimization，23 页 4 图），作者 Zhijing Yang、Jiahan Chen、Jiasheng Xue、Fence Yuan、Yin Li、Tianshui Chen，arXiv 未列所属机构。\n\n方法：PhysCAD 用一条统一管线——程序执行（CadQuery）、体网格化、静态有限元分析——同时做两件事：作为评测，构建 PhysCAD-Bench（经仿真筛选的文本描述、CadQuery 程序与参考模型语料）与统一评测协议；作为训练信号，离线跑完整条管线把结果转成偏好对，先用监督微调建立可执行的 CadQuery 先验，再用直接偏好优化（DPO）让离散程序生成器从不可微的有限元反馈中学习，梯度更新期间不需要调用仿真器。\n\n指标：评测协议含管线可达性、几何一致性、Strict Static Pass（同时满足求解器完成、安全系数与位移上限的静力可靠性准则）。在 1200 条测试 prompt 上，PhysCAD-DPO 的 Strict Static Pass 为 78.5%，监督微调后为 60.0%；同时满足静力与几何准则的比例由 35.0% 升至 50.8%。",
+          "ai_comment": "第一，Text-to-CAD 正在从「造型工具」变成「工程工具」：能被有限元验证的模型才可能真正进入 CAE 与产品研发流程，这篇把不可微的仿真反馈转成偏好数据，是绕过「仿真不可微」的现实做法。\n\n第二，要打折扣的部分：PhysCAD-Bench 是作者自建基准，未见第三方复核；Strict Static Pass 取决于安全系数与位移上限的阈值设定，摘要未给出具体值；CadQuery 只是 CAD 生成语种之一，对其他脚本语种或直接建模的迁移未说明；仅摘要级情报，未读全文。\n\n第三，该盯的指标：基准与语料是否公开；在未参与训练的载荷条件下是否保持通过率；「几何一致」与「静力可靠」两项目标是否互相拉扯（同时通过率仅 50.8% 提示仍有明显权衡）。",
+          "key_facts": [
+            {
+              "metric": "Strict Static Pass（1,200 条测试 prompt）",
+              "value": "78.5%（PhysCAD-DPO）",
+              "baseline": "60.0%（监督微调后的可执行 CadQuery 先验）",
+              "condition": "论文摘要；作者自建评测协议"
+            },
+            {
+              "metric": "静态 + 几何双准则通过率",
+              "value": "50.8%",
+              "baseline": "35.0%（监督微调）",
+              "condition": "论文摘要"
+            },
+            {
+              "metric": "评测流程",
+              "value": "4 步评测：程序执行 → 体网格化 → 静态有限元 → 安全系数与位移上限判定",
+              "baseline": "此前 Text-to-CAD 多按程序可执行、几何相似、视觉合理评测",
+              "condition": "论文摘要"
+            },
+            {
+              "metric": "训练方式",
+              "value": "2 阶段：离线仿真转偏好对 + SFT + DPO（梯度更新 0 次调用仿真器）",
+              "baseline": "需要可微仿真反馈的在线优化",
+              "condition": "论文摘要"
+            },
+            {
+              "metric": "论文规模",
+              "value": "23 页、4 图，6 位作者",
+              "baseline": "—",
+              "condition": "arXiv API"
+            }
+          ],
+          "position_relation": "学术条目，词库外（未新增主体）。与词库内 VAST/Tripo、Meshy 等「生成式 3D 资产」方向不同，本条关注可编辑参数化 CAD 与物理可验证性，是 3D 生成向工程领域延伸的一条支线。",
+          "signal_strength": "中",
+          "tags": [
+            "PhysCAD",
+            "Text-to-CAD",
+            "CAD",
+            "有限元",
+            "DPO",
+            "偏好优化",
+            "静力可靠性",
+            "arXiv"
+          ],
+          "terms": [
+            {
+              "term": "Strict Static Pass",
+              "definition_mechanism": "同时要求求解器收敛、安全系数达标与位移不超上限三项的静力可靠性判定",
+              "definition_contrast": "与「程序能跑」「几何相似」不同，它衡量零件在载荷下是否结构可靠"
+            },
+            {
+              "term": "DPO（直接偏好优化）",
+              "definition_mechanism": "用成对的偏好样本直接训练生成器，不需要可微的奖励模型",
+              "definition_contrast": "适合无法反向传播的离散或非可微反馈（如有限元仿真），但需先离线收集大量仿真结果"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://arxiv.org/abs/2612.35089",
+              "type": "paper"
+            }
+          ],
+          "date": "2026-12-21",
+          "notes": "事件日 2026-12-21（arXiv API 显示 v1 于 2026-12-21T16:03 UTC 提交，落在 12-22 08:00 至 12-23 08:00 窗口内）。仅摘要级情报，未读全文；基准为作者自建，数字未获独立复现。"
+        },
+        {
+          "item_id": "2026-12-23-B-003",
+          "category": "Research",
+          "title": "Odyssey 的 Atlas 用「地图锚定记忆」做持久世界生成：Minecraft 村落重访时 77% 认出此前生物，帧检索等基线至多 21%",
+          "one_line_judgment": "视频式世界模型的「回头就忘」被换成「把记忆绑到地图坐标」：同时生成第一人称视角与俯视地图，用地图位置而非时间读写记忆单元，重访时按空间检索而不是按帧回溯。",
+          "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80",
+          "ai_summary": "大白话：现在的 AI 世界模型你往前走再掉头回来，房子、人物往往都变了个样。新方法让模型一边逛一边自己画一张俯视小地图，把看到过的东西记在地图上的格子里；以后再回到同一个格子，就把当时的记忆调出来，所以能认出以前见过的人和物。",
+          "detailed_info": "事件日 2026-12-21 18:59 UTC 提交（arXiv:2612.35528v1，《Atlas: Persistent Spatial Memory for Map-Grounded World Generation》），作者 Alexander Pondaven、Jenny Seidenschwarz、Sirish Srinivasan、Philip Torr、Jeffrey Hawke、Fabio Pizzati、Jesse Allardice，项目页署名 Odyssey、牛津大学与 MBZUAI，地址 odysseyml.github.io/atlas，代码标注将放出。\n\n方法：Atlas 联合生成第一人称视角与一张抽象俯视地图，以覆盖已探索区域的可扩展记忆为条件；因为记忆单元绑定地图位置，记忆按位置而非时间循环读写。作者指出，以往靠检索过去帧来维持一致性，成本随生成长度增加而非随世界大小增加，且存储的旧帧会随世界变化而过时。\n\n结果（摘要）：在 Minecraft 村落场景，重访时能恢复此前所见生物身份的比例为 77%，而基于帧检索、3D 世界状态与隐式寄存器（latent registers）的基线至多 21%；还可扩展到动态场景，并让多个角色共享同一份地图记忆。",
+          "ai_comment": "第一，方向是从「更大的上下文」转向「结构化的记忆接口」：地图是显式的空间索引，记忆按格子读写，推理开销不随回到旧地方的次数累积，这是与长视频上下文、帧检索路线最本质的区别。\n\n第二，要打折扣的部分：评测局限在 Minecraft 村落这类程序化、几何规则的世界，77% 对 21% 的指标不能直接外推到真实街景或测绘场景；机构为作者自行标注，Odyssey 的市场身份未见权威公开资料；仅摘要级情报，未读正文。\n\n第三，该盯的指标：代码放出后能否迁移到真实户外场景；地图定位误差会不会随探索范围扩大而漂移；比同模型的帧检索基线多占多少显存与多少 token 预算。",
+          "key_facts": [
+            {
+              "metric": "重访时恢复此前生物身份的比例",
+              "value": "77%",
+              "baseline": "至多 21%（帧检索、3D 世界状态、latent registers 三类基线）",
+              "condition": "Minecraft 村落场景，论文摘要"
+            },
+            {
+              "metric": "记忆单元索引方式",
+              "value": "按地图位置读写（1 张俯视地图索引全部历史记忆）",
+              "baseline": "按时间顺序检索过去帧，成本随生成长度增长",
+              "condition": "论文摘要"
+            },
+            {
+              "metric": "核心机制",
+              "value": "同时生成 2 路输出：第一人称视角 + 抽象俯视地图，地图作为可扩展记忆的锚",
+              "baseline": "仅生成第一人称视频的世界模型或事后帧检索",
+              "condition": "论文摘要"
+            },
+            {
+              "metric": "扩展能力",
+              "value": "1 份地图记忆可被多个角色共享，并可扩展到动态场景",
+              "baseline": "基线不复用跨角色记忆",
+              "condition": "论文摘要"
+            }
+          ],
+          "position_relation": "学术条目，词库外（未新增主体）。与 World Labs 的同名产品 Atlas（词库内）不同：此为 Odyssey 团队面向 Minecraft/游戏世界、不追求米制几何的学术路线。与本站 2026-12-06-D-001（World Turing Machine，给三维世界建可读写记忆）同题，与 Martel 等显式 3D 生成路线互补。",
+          "signal_strength": "中",
+          "tags": [
+            "Atlas",
+            "Odyssey",
+            "世界模型",
+            "空间记忆",
+            "Minecraft",
+            "持久性",
+            "记忆检索",
+            "arXiv"
+          ],
+          "terms": [
+            {
+              "term": "地图锚定记忆（map-grounded memory）",
+              "definition_mechanism": "模型同时生成俯视示意地图，把第一人称观察对应的记忆单元绑定到地图格子，重访时按位置读取",
+              "definition_contrast": "与越回溯越贵的帧检索不同，记忆开销随世界尺寸而非时长增长，且不会因旧帧过时而失效"
+            },
+            {
+              "term": "隐式寄存器（latent registers）",
+              "definition_mechanism": "在扩散模型上下文里加入的一组全局记忆向量",
+              "definition_contrast": "与显式地图坐标记忆相比不提供可解释的空间索引，也难以跨角色共享或按位置更新"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://arxiv.org/abs/2612.35528",
+              "type": "paper"
+            },
+            {
+              "url": "https://odysseyml.github.io/atlas/",
+              "type": "paper"
+            }
+          ],
+          "date": "2026-12-21",
+          "notes": "事件日 2026-12-21（arXiv v1 于 2026-12-21T18:59 UTC 提交，落在 12-22 08:00 至 12-23 08:00 窗口内，按论文日期归入报告日 12-23）。与词库内 World Labs 的同名产品 Atlas 无关，此为 Odyssey 团队论文，注意区分。仅摘要级情报。"
+        },
+        {
+          "item_id": "2026-12-23-B-004",
+          "category": "Research",
+          "title": "Driving-LRM 用时空 BEV 解码器把多视角行车视频一次前馈成 4D 高斯：同时输出 RGB、深度与 3D 场景流，面向实时路测场景重建",
+          "one_line_judgment": "自动驾驶仿真的瓶颈是「把真实路测日志搬进模拟器」：Driving-LRM 用一次前馈从多视角视频得到时间一致的 4D 高斯表示，试图把逐场景优化的分钟级成本与生成式仿真的几何漂移一起绕开。",
+          "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80",
+          "ai_summary": "大白话：想让自动驾驶在电脑里「重放并改写」真实路况，得先把路测录像变成 3D 场景。以往要么一个场景要优化好几分钟，要么生成的场景物体会飘、会糊。这种方法看一遍多视角视频，一次就算出带运动轨迹和深度的 4D 场景，换个机位还能再渲染。",
+          "detailed_info": "事件日 2026-12-21 18:59 UTC 提交（arXiv:2612.35513v1，《Driving-LRM: 4D Large Reconstruction Model for Driving Scenes》），作者 Junge Zhang、Yanqi Jia、Runze Liao、Xiangbo Gao、Zhengzhong Tu、Jiachen Li，项目页 driving-lrm.github.io。\n\n方法：核心是时空 BEV 解码器——多视角 token 以逆距离相机融合提升为逐时间步的 BEV 体素量；patch 中心的多尺度时间交叉注意力让每个活跃 patch 在所有上下文 BEV 中查询局部 3D 邻域以捕捉帧间运动，帧级空间交叉注意力再注入每帧运动区域的相对布局；门控的基于流的变形保持运动主体、抑制静态背景的运动。编码器为混合 Mamba-Transformer；另有全局 Token 解码器负责无界天空、静态参数解码器预测时间不变的高斯属性。一次前向同时产出 RGB 图像、深度图、3D 场景流与特征图。\n\n设计目标（项目页）：避开逐场景优化（每场景分钟级）、生成式仿真器（3D 几何不稳定）、现有前馈方法（如 STORM 对高分辨率扩展性差）三类问题。对比在 Waymo 开放数据集上进行：三路前向相机 320×480、4 帧上下文、每 2 秒片段 16 个目标帧，覆盖插值与外推。作者称 DrivingRecon 与 Long-LRM 有严重重影、STORM 会把运动车辆糊掉；摘要与项目页均未给出定量指标。",
+          "ai_comment": "第一，这条线的价值在「真实数据向仿真」的转换成本：本站已收录文远知行 GENESIS/HappyFox 等以世界模型做驾驶仿真的商业路线，Driving-LRM 则代表学界把「路测日志→可编辑 4D 资产」做成一次前馈的更底层尝试；与此前突发的 STORM（前馈驾驶重建）直接构成对照。\n\n第二，要打折扣的部分：没有给出任何定量对比数字，优劣判断目前是作者的项目页定性展示；实验设置仅 320×480 低分辨率、4 帧上下文，离高分辨率长时程还有距离；Waymo 数据受限于公开许可，动态物体的标注监督未在摘要中说明。仅摘要级情报。\n\n第三，该盯的指标：代码与权重是否公开；在更高分辨率（如 1280×720）下的显存与吞吐；外推时间长度拉长后几何是否仍稳定；对比 OmniRe 等逐场景方法的实际精度差与速度差。",
+          "key_facts": [
+            {
+              "metric": "表示与输出",
+              "value": "统一 4D 高斯表示，一次前向输出 RGB、深度、3D 场景流与语义/特征图",
+              "baseline": "逐场景优化方法需分钟级、生成式仿真几何不稳定",
+              "condition": "项目页摘要（TL;DR）"
+            },
+            {
+              "metric": "核心模块",
+              "value": "时空 BEV 解码器：逐时间步 BEV 体素 + 多尺度时间交叉注意力 + 帧级空间交叉注意力 + 流式变形（共 4 个组件）",
+              "baseline": "前馈方法多在单帧或固定视角下重建，难保持帧间运动",
+              "condition": "arXiv 摘要与项目页"
+            },
+            {
+              "metric": "实验设置",
+              "value": "Waymo 开放数据集：3 路前向相机 320×480、4 帧上下文、每 2 秒片段 16 个目标帧、3 摄像 × 连续时间步",
+              "baseline": "—",
+              "condition": "项目页对比实验说明"
+            },
+            {
+              "metric": "对比对象",
+              "value": "对比 3 类对象：Long-LRM、DrivingRecon、STORM",
+              "baseline": "作者称对手存在重影/运动车辆变糊",
+              "condition": "项目页定性展示，无定量表"
+            },
+            {
+              "metric": "论文时间",
+              "value": "arXiv:2612.35513v1，2026-12-21 18:59 UTC 提交",
+              "baseline": "—",
+              "condition": "arXiv API"
+            }
+          ],
+          "position_relation": "学术条目，词库外（未新增主体）。与本站已收录的前馈驾驶重建（STORM 系列）、生成式驾驶仿真（文远知行 GENESIS 2.0 等）及 2026-12-15 前后 4D 重建类论文同处「真实路测→4D 仿真资产」赛道，是前馈 4D 方向的新基线。",
+          "signal_strength": "中",
+          "tags": [
+            "Driving-LRM",
+            "4D 重建",
+            "驾驶仿真",
+            "4D 高斯",
+            "BEV",
+            "Waymo",
+            "前馈式重建",
+            "场景流",
+            "arXiv"
+          ],
+          "terms": [
+            {
+              "term": "4D 高斯（4D Gaussian Splatting）",
+              "definition_mechanism": "在 3D 高斯的基础上加入随时间变化的位置/旋转/尺度，用来表示动态场景",
+              "definition_contrast": "与逐帧独立重建的 3DGS 相比能获得时间一致性与场景流；代价是模型更复杂、运动估计要求更高"
+            },
+            {
+              "term": "时空 BEV 解码器",
+              "definition_mechanism": "把多视角 token 按时间步聚合成 BEV 体素量，再用时间与空间交叉注意力推理每个 patch 的跨帧运动与布局",
+              "definition_contrast": "与逐场景的变形场优化相比是一次前馈直出；与纯单帧 BEV 相比显式建模了帧间运动"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://arxiv.org/abs/2612.35513",
+              "type": "paper"
+            },
+            {
+              "url": "https://driving-lrm.github.io/",
+              "type": "paper"
+            }
+          ],
+          "date": "2026-12-21",
+          "notes": "事件日 2026-12-21（arXiv v1 于 2026-12-21T18:59 UTC 提交，落在窗口内，按论文日期归入报告日 12-23）。仅摘要级与项目页级信息，无定量指标；作者所属机构 arXiv 未列出。"
+        },
+        {
+          "item_id": "2026-12-23-B-005",
+          "category": "Research",
+          "title": "CodecSplat 借视频编码器现成的参考信息做在线动态高斯更新：不用光流网络，N3DV/Meet Room 上渲染质量 SOTA 且逐帧更新更快",
+          "one_line_judgment": "在线动态重建的成本大头是「每帧判断哪些高斯该动、从哪来」；CodecSplat 把视频编解码器在压缩时已经记录好的预测误差、运动矢量与参考帧信息直接转成 3D 高斯的更新、位移与新图元初始化。",
+          "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80",
+          "ai_summary": "大白话：多路相机拍动态场景、要一帧一帧地建 3D 场景时，最难的是判断每帧里哪些点变了、从哪移过来的。普通做法会再套一个专门算「光流」（像素往哪跑）的神经网络，费算力。新方法发现视频压缩文件里本来就记着「哪些块变了、往哪移、抄的哪一帧」，直接拿来用就行。",
+          "detailed_info": "事件日 2026-12-21 16:08 UTC 提交（arXiv:2612.35100v1，《CodecSplat: Exploiting Video-Coding References for Online Dynamic Gaussian Splatting》），作者 Hao Feng、Jingyu Hu、Ka-Hei Hui、Kun Zhou、Ruihui Li、Zhengzhe Liu（arXiv 摘要未列所属机构）。\n\n方法：CodecSplat 把视频编解码记录转成三类 3D 高斯更新——(1) 由编解码证据驱动更新分配：用预测误差与编码模式挑选「此前帧解释不了」区域的高斯；(2) 多视角验证的运动初始化：把各视角的编解码运动矢量合并成可靠的 3D 高斯位移，并剔除几何不一致的视角；(3) 参考感知的致密化：顺着编解码对更早高斯的引用，从它们移动后的位置初始化新高斯。前提是多视角视频通常以压缩形式传输，这些信息在解码时可几乎零额外计算拿到。\n\n结果（摘要）：在 N3DV 与 Meet Room（MeetRoom）数据集上取得 SOTA 渲染质量，逐帧更新更快，且不依赖光流网络。",
+          "ai_comment": "第一，思路是「零成本既有信号」的再利用：视频编码器的块模式、运动矢量、参考帧本是为 2D 压缩设计的，却恰好对应 3D 动态高斯更新要回答的三个问题（哪些该更新、怎么动、从哪来），省掉光流网络是实在的工程收益。\n\n第二，要打折扣的部分：前提是多视角视频「以压缩形式传输」——若是未压缩原始流或多机位各自独立编码，运动矢量就未必能跨视角拼合；实验只在 N3DV 与 Meet Room 这类室内/近景小场景，无室外大场景；摘要未给具体 dB、帧率与基线名单。仅摘要级情报，未读正文。\n\n第三，该盯的指标：在 H.264/H.265/AV1 不同编码器与码率下的鲁棒性；与光流驱动的动态 3DGS 在真实多视角直播场景的对比；是否需要重编码源视频。",
+          "key_facts": [
+            {
+              "metric": "依赖项",
+              "value": "视频编解码记录的 4 类参考信息：预测误差、编码模式、运动矢量、参考帧",
+              "baseline": "传统动态 3DGS 常依赖独立的光流网络估计运动",
+              "condition": "arXiv 摘要"
+            },
+            {
+              "metric": "三大机制",
+              "value": "3 大机制：编解码证据驱动更新分配 + 多视角验证运动初始化 + 参考感知致密化",
+              "baseline": "此前在线动态重建多为逐视角或启发式更新",
+              "condition": "arXiv 摘要"
+            },
+            {
+              "metric": "评测数据集",
+              "value": "N3DV、Meet Room",
+              "baseline": "室内近景多视角动态场景",
+              "condition": "arXiv 摘要"
+            },
+            {
+              "metric": "性能口径",
+              "value": "逐帧更新更快、渲染质量 SOTA、0 个光流网络",
+              "baseline": "依赖光流网络的动态重建基线",
+              "condition": "摘要（未给具体 dB 与帧率）"
+            },
+            {
+              "metric": "论文时间",
+              "value": "arXiv:2612.35100v1，2026-12-21 16:08 UTC 提交",
+              "baseline": "—",
+              "condition": "arXiv API"
+            }
+          ],
+          "position_relation": "学术条目，词库外（未新增主体）。与本站大量 3DGS 流式/在线动态重建论文（如 2026-12-12 等条目的流式 3DGS 记忆类工作）同题，差异在于从「新增记忆/纹理参考」转向「压缩码流参考」；与 MiMo 类视频生成、编解码器研究也有潜在交叉。",
+          "signal_strength": "中",
+          "tags": [
+            "CodecSplat",
+            "动态 3DGS",
+            "在线重建",
+            "视频编码",
+            "运动矢量",
+            "N3DV",
+            "光流",
+            "arXiv"
+          ],
+          "terms": [
+            {
+              "term": "基于视频编码参考的动态高斯更新",
+              "definition_mechanism": "利用压缩码流中的预测误差、编码模式、运动矢量与参考帧编号，直接决定哪些高斯需要更新、如何位移、从哪里初始化",
+              "definition_contrast": "与光学流网络估计像素运动的做法不同，它几乎不增加计算，但依赖多视角视频已经以可解码的压缩形式存在"
+            },
+            {
+              "term": "致密化（densification）",
+              "definition_mechanism": "在重建中按需新增高斯基元以覆盖未解释区域或新出现的物体",
+              "definition_contrast": "本题中由编解码「参考到更早帧」的线索来初始化新高斯，而非按梯度阈值盲目增点"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://arxiv.org/abs/2612.35100",
+              "type": "paper"
+            }
+          ],
+          "date": "2026-12-21",
+          "notes": "事件日 2026-12-21（arXiv v1 于 2026-12-21T16:08 UTC 提交，落在窗口内，按论文日期归入报告日 12-23）。仅摘要级情报，未读正文；作者机构 arXiv 摘要未列出，本条不做推断。"
+        },
+        {
+          "item_id": "2026-12-23-B-006",
+          "category": "Research",
+          "title": "STORM：把开放词汇 3D 场景图从「稠密几何-语义融合」改成「以观察位姿为锚的拓扑记忆」，VLM 检索 + 原位重检测定位目标，建图快一个数量级",
+          "one_line_judgment": "现实部署里 3D 场景图最脆的是深度噪声、配准漂移与分割错误会级联放大；STORM 不再把开放集特征死死绑在米制几何上，而是用观察位姿为锚的层次化拓扑记忆，先由 RAG 把语言查询解析为航点、到场再由 VLM 原位确认。",
+          "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80",
+          "ai_summary": "大白话：机器人听到「去把厨房台面上那个红色杯子拿过来」时，需要在脑子里的 3D 地图上找到它。旧方法把「看到的词」直接贴在 3D 点云上，可点云一有误差，整个地图就会糊掉或重影。新方法改成类似「记事本＋路标」：记住每样东西是在哪个位置看到的、与什么相邻，先由语言模型说出大概该去哪，到了再用眼睛确认。",
+          "detailed_info": "事件日 2026-12-21 17:03 UTC 提交（arXiv:2612.35226v1，题为 STORM: Semantic Topological Object Retrieval and Mapping using Vision-Language Models，9 页 2 图），作者 Iván del Pino、Anaís Garrell、Alberto Sanfeliu（arXiv 未列机构）。\n\n问题：开放词汇 3D 场景图在仿真中表现好，但物理部署时很脆——稠密几何-语义融合把开放集特征与米制几何强绑定，遭遇定位噪声、深度伪影与分割错误会引发级联的米制失效（深度涂抹、实体重复），破坏地图可靠性。\n\n方法：STORM 提出以视角为中心的范式，把焦点从噪声敏感的 3D 物体重建切换到「锚定在观察位姿上的解耦拓扑记忆」；把空间知识组织成层次化场景图，借助周围上下文与空间关系做相似物体的细粒度消歧。给定开放词汇查询，由嵌入驱动的 RAG 引擎与自适应查询扩展把空间意图解析为导航航点；到达后，原位 VLM 重检测回路锁定目标实例，为下游控制器建立可靠的起止位姿。\n\n结果（摘要）：在真实世界评测（6 个 VLM 骨干）与 ScanNet 基准上，STORM 在建图保真度与目标密度比（ODR）上大幅超过稠密几何-语义基线，且构建空间图快一个数量级；在严重视角扰动下（摘要此处截断，原文继续）。",
+          "ai_comment": "第一，真瓶颈往往不是「会不会理解」，而是「地图扛不扛噪」：STORM 的取舍很清楚——放弃把开放词表特征稠密贴到米制点云，改装成拓扑图 + 观察位姿锚，用一次 VLM 原位重检测兜底。这与本站收录的若干 3D 场景图/开放词表定位工作（如 ConceptGraphs 这类路线）形成对照。\n\n第二，要打折扣的部分：摘要未给出 ODR 与建图保真度的具体数值，「大幅超过」「快一个数量级」均无数字支撑，需读正文表；评测含 ScanNet（室内扫描）与真机实验，但未说明机器人平台与真实任务成功率；9 页短文，可能是 workshop 或短文投稿，未经同行评审信息。\n\n第三，该盯的指标：在移动机器人上的端到端「找物→导航→抓取」成功率；拓扑记忆随探索时间增长后的检索延迟；与稠密 3D 场景图在动态环境（物体挪位）下的鲁棒性对比。",
+          "key_facts": [
+            {
+              "metric": "核心范式",
+              "value": "以观察位姿为锚的解耦拓扑记忆 + 层次化场景图（1 套范式替代稠密几何-语义融合）",
+              "baseline": "稠密几何-语义融合的开放词表 3D 场景图",
+              "condition": "arXiv 摘要"
+            },
+            {
+              "metric": "检索链路",
+              "value": "3 步链路：嵌入驱动 RAG + 自适应查询扩展 → 导航航点 → 原位 VLM 重检测锁定实例",
+              "baseline": "仅靠 3D 特征相似度检索",
+              "condition": "arXiv 摘要"
+            },
+            {
+              "metric": "评测范围",
+              "value": "真实世界评测（6 个 VLM 骨干）+ ScanNet 基准",
+              "baseline": "主要局限在仿真的开放词表 3D 场景图方法",
+              "condition": "arXiv 摘要"
+            },
+            {
+              "metric": "相对提升",
+              "value": "建图保真度与 Object Density Ratio 大幅超过稠密基线，空间图构建快约 1 个数量级",
+              "baseline": "稠密几何-语义基线",
+              "condition": "摘要定性表述，未给具体数值"
+            },
+            {
+              "metric": "论文时间",
+              "value": "arXiv:2612.35226v1，2026-12-21 17:03 UTC 提交，9 页 2 图",
+              "baseline": "—",
+              "condition": "arXiv API"
+            }
+          ],
+          "position_relation": "学术条目，词库外（未新增主体）。与词库内 SLAM/空间智能方向相关，是「3D 场景图 / 开放词汇空间定位」这一支线的更新；与本站实景三维、数字孪生类条目不同，它服务的是机器人导航与找物，而非测绘精度。",
+          "signal_strength": "中",
+          "tags": [
+            "STORM",
+            "开放词汇",
+            "3D 场景图",
+            "拓扑记忆",
+            "RAG",
+            "VLM",
+            "ScanNet",
+            "机器人导航",
+            "arXiv"
+          ],
+          "terms": [
+            {
+              "term": "开放词汇 3D 场景图",
+              "definition_mechanism": "用自然语言能查的「属性-关系图谱」来描述三维环境，节点是物体/区域，边是空间关系，特征来自视觉-语言模型",
+              "definition_contrast": "与封闭类别的语义分割/检测不同，它允许任意文字查询；但若把特征稠密贴到米制点云上，对定位噪声很敏感"
+            },
+            {
+              "term": "Object Density Ratio（ODR）",
+              "definition_mechanism": "衡量场景图中是否存在大量重复/冗余的同一物体实例或空间错误聚集的指标",
+              "definition_contrast": "与一般检索准确率不同，它专门刻画「同一物体被记了好几遍」这类稠密融合导致的米制失效"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://arxiv.org/abs/2612.35226",
+              "type": "paper"
+            }
+          ],
+          "date": "2026-12-21",
+          "notes": "事件日 2026-12-21（arXiv v1 于 12-21 17:03 UTC 提交，落在窗口内，按论文日期归入报告日 12-23）。仅摘要级情报，未读正文；摘要末尾截断，具体数值未获取。"
+        },
+        {
+          "item_id": "2026-12-23-B-007",
+          "category": "Business",
+          "title": "中海达控股股东协议转让签补充协议二：4080 万股占 5.48%、价格 4.10 元/股对应 1.6728 亿元不变，改为逾期 30 日可解约并加收 10% 违约金",
+          "one_line_judgment": "这不是常规减持，而是同一笔 11-24 签的股权协议转让在支付条款上第二次打补丁：受让方违约责任从「返还股份」改为「解约＋10% 违约金＋日万分之五滞纳金」，且仍待深交所合规确认，交易能否完成仍难以确定。",
+          "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80",
+          "ai_summary": "大白话：中海达老板廖定海和亲戚廖文要把 5.48% 的公司股票卖给一家投资合伙企业，价格、股数都没改，但买方付钱的条款又改了一回——现在买方要是拖欠超过 30 天，卖方可以直接取消交易，还要对方按欠款再赔 10%。这件事还没得到交易所点头，不一定能成。",
+          "detailed_info": "事件日 2026-12-22：中海达（300177）在巨潮资讯网披露《关于控股股东、实际控制人及其一致行动人协议转让部分公司股份进展暨签署补充协议二的公告》（公告落款日期 2026 年 12 月 21 日，披露日 12-22）。\n\n背景（公告口径）：2026-11-24，控股股东、实际控制人廖定海及其一致行动人廖文与广州吉富厚启德投资合伙企业（有限合伙）签署股份转让协议，拟转让合计 40,800,000 股（占总股本约 5.48%，其中廖定海 30,000,000 股占 4.03%、廖文 10,800,000 股占 1.45%），全部为无限售流通股，转让价 4.10 元/股，总金额 167,280,000 元。12-04 已签补充协议一，把第二期价款支付期限由过户登记之日起 60 日缩短为 30 日；本次补充协议二对受让方违约责任条款作修订：逾期按应付未付转让款按日万分之五支付滞纳金，逾期 30 日仍未足额支付的，转让方还有权单方解约并要求按应付未付股份转让价款金额的 10% 另行支付违约金；同时删除原条款中「受让方应将其持有的标的股份（如有）返还给转让方，并配合办理过户手续」的表述。价格、股数与交割安排不变。\n\n状态：尚需取得深交所合规性确认并在中国证券登记结算有限责任公司深圳分公司办理过户登记，能否最终完成存在较大不确定性；不触及要约收购、不构成关联交易、不会导致控股股东及实际控制人变化。以上公告与证券日报、金融界报道一致。",
+          "ai_comment": "第一，读懂条款改动比看「股份转让」标题更重要：原条款要求受让方「返还标的股份」，而实务中股份过户后返还很难执行；新条款改为「单方解约＋应付未付金额 10% 违约金＋日万分之五滞纳金」，对转让方是更可执行的保障，也暗示双方对付款进度有过分歧（12-04 才刚缩短过一次付款期限）。\n\n第二，对公司的意义有限：5.48% 的股权变动不改变控制权，属控股股东个人资金安排；买方吉富系的背景公告未展开（公开报道仅称广州吉富厚启德投资合伙企业），不宜推断是否财务投资或将推动收购。三份公告（11-26 首次提示、12-05 补充协议一、12-22 补充协议二）显示交易已拖近一个月仍未获深交所合规确认。\n\n第三，该盯的指标：深交所合规性确认公告；过户登记完成的权益变动报告；若协议最终解约，是否再发终止公告。注意：本事项与 2026-11-14 已收录的「中海达投资者关系记录（三维激光产品线）」属不同事件，可独立并存。",
+          "key_facts": [
+            {
+              "metric": "拟转让股份",
+              "value": "40,800,000 股，占总股本约 5.48%（廖定海 4.03% + 廖文 1.45%）",
+              "baseline": "—",
+              "condition": "巨潮公告"
+            },
+            {
+              "metric": "转让价格与总金额",
+              "value": "4.10 元/股；167,280,000 元",
+              "baseline": "—",
+              "condition": "公告；价格本次未作变更"
+            },
+            {
+              "metric": "补充协议二条款",
+              "value": "逾期按日万分之五滞纳金；逾期 30 日可单方解约并要求应付未付价款 10% 违约金",
+              "baseline": "删除「受让方返还标的股份并配合过户」的原条款",
+              "condition": "公告；补充协议一已将二期付款期限由 60 日改为 30 日"
+            },
+            {
+              "metric": "进展状态",
+              "value": "第 3 份文件（补充协议二）已签；尚需深交所合规性确认、结算公司办理过户，存在较大不确定性",
+              "baseline": "11-26 首次披露、12-05 补充协议一、12-22 补充协议二",
+              "condition": "公告"
+            },
+            {
+              "metric": "控制权影响",
+              "value": "0：不触及要约收购、不构成关联交易、不导致控制权变化",
+              "baseline": "—",
+              "condition": "公告"
+            }
+          ],
+          "position_relation": "词库内「中海达」的公司公告类事件。与 2026-11-14-B-002（中海达投资者关系记录：三维激光产品线出 Mesh/3DGS）不重复：本条为股权、治理口径，非业务口径。",
+          "signal_strength": "中",
+          "tags": [
+            "中海达",
+            "300177",
+            "股份转让",
+            "补充协议二",
+            "控制权",
+            "违约金",
+            "公告"
+          ],
+          "terms": [
+            {
+              "term": "协议转让",
+              "definition_mechanism": "上市公司股东通过协议而非二级市场竞价将持有的股份转让给特定受让方，价格、数量、支付与交割条款由双方议定，但须经交易所合规确认后方可办理过户登记",
+              "definition_contrast": "与集中竞价减持受比例与事前披露约束不同，协议转让更灵活；但需交易所确认，交易能否完成不确定"
+            },
+            {
+              "term": "违约责任条款修订",
+              "definition_mechanism": "在股权转让协议中修改受让方逾期付款的后果，以可执行的违约金/滞纳金替代返还股份等难以履行的救济",
+              "definition_contrast": "若只看「协议转让进展」标题易误以为只是时间更新，实际条款有实质变化"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://finance.eastmoney.com/a/202612213960466847.html",
+              "type": "news"
+            },
+            {
+              "url": "https://m.jrj.com.cn/madapter/finance/2026/12/21185559591858.shtml",
+              "type": "news"
+            },
+            {
+              "url": "https://www.cninfo.com.cn/new/fulltextSearch?notautosubmit=&keyWord=300177%20%E8%A1%A5%E5%85%85%E5%8D%8F%E8%AE%AE",
+              "type": "official"
+            }
+          ],
+          "date": "2026-12-22",
+          "notes": "事件日 2026-12-22（巨潮资讯网披露日；公告落款为董事会 12-21，东方财富/金融界 12-21 晚间已见报道，属同一公告的时间差口径，已并列说明）。数字取自公告正文与东方财富、金融界报道，三方口径一致；公告编号未单独引用。"
+        }
+      ]
     }
   ];
 window.GLOSSARY_DEFAULTS = [
@@ -34734,5 +35582,6 @@ window.WATCHLIST_DEFAULTS = [
   {"id": "w-com-xhumanoid", "type": "company", "name": "北京人形机器人创新中心（X-Humanoid）", "keywords": ["北京人形", "X-Humanoid", "北京人形机器人创新中心", "天轶", "天轶 3.0", "Pelican-VL", "Pelican-Unify", "TG-WGI", "天工", "慧思开物", "RoboMIND", "开物"], "region": "国内", "products": "通用人形机器人天工/天轶系列；具身智能模型 Pelican-VL / Pelican-Unify / TG-WGI；RoboMIND 开源数据集；慧思开物平台", "intro": "北京具身智能机器人创新中心（业界称「国家队」），2026-12-19 全球生态伙伴大会发布量产级轮式人形天轶 3.0（单臂 11 kg、MTBF 千小时级）与 Pelican-VL 3.0 / TG-WGI / Pelican-Unify 2.0 三项模型，并推出 5 年 30 亿元「共生计划」。", "founded": "未披露", "scale": "未披露", "website": "https://www.x-humanoid.com", "ai_summary": "一句话：国家队背景的人形机器人研发机构，既做本体（天工、天轶）也做「大脑与小脑」模型，12 月 19 日发布能进厂干活的轮式人形天轶 3.0 和三个模型，还说未来 5 年要投 30 亿元资源拉高校和企业一起干。", "categories": ["人形机器人", "具身智能", "世界模型", "VLA"], "enabled": true},
   {"id": "w-com-emesent", "type": "company", "name": "Emesent", "keywords": ["Emesent", "Hovermap", "GX1", "Aura Cloud", "Cortex", "SLAM 移动扫描", "自动测绘", "autonomous mapping"], "region": "海外", "products": "Hovermap SLAM 移动扫描仪；Emesent GX1 集成式 SLAM+RTK 扫描仪；Aura Cloud 云端 3D 数据共享与可视化平台；Cortex（GPS 受限环境机器人 AI 平台）", "intro": "澳大利亚布里斯班的自动驾驶测绘与机器人技术公司，面向 AEC、国防、地理空间、采矿、石油天然气与公共安全提供 3D 数据采集与处理方案。2026 年度回顾称 2 月 Geo Week 推出 GX1（现场测绘时间缩短最多 95%）、6 月 Aura Cloud 公测、9 月 INTERGEO 宣布与 Trimble Connect / Trimble Business Center 集成，并获得 2500 万澳元融资与澳大利亚政府 300 万澳元拨款推进 Cortex。", "founded": "未披露", "scale": "未披露", "website": "https://www.emesent.com", "ai_summary": "一句话：澳洲做「拿着/挂着走一圈就出三维点云」的公司，主打无 GPS 环境下的 SLAM 移动扫描，今年把扫描仪、云端分享平台和与 Trimble 测绘软件的打通凑成一套，还拿了 2500 万澳元融资。", "categories": ["SLAM", "移动扫描", "激光雷达", "数字孪生", "自动测绘"], "enabled": true},  {"id": "w-com-mianbi", "type": "company", "name": "面壁智能（ModelBest）", "keywords": ["面壁智能", "ModelBest", "MiniCPM", "MiniCPM-Robot", "端侧大模型", "端侧 VLA"], "region": "国内", "products": "MiniCPM 系列端侧模型（语言、视觉、全模态）；MiniCPM-Robot 具身智能模型；端侧智能开发套件（与芯明智能合作规划）", "intro": "中国端侧大模型公司，以 MiniCPM 系列（语言/视觉/全模态）与具身模型 MiniCPM-Robot 为核心。2026-12-21 与芯明智能达成「空间感知 × 端侧模型」战略合作：第一阶段做空间感知接入验证、模型适配与评测基准，第二阶段以模型合作伙伴身份参与芯明下一代物理 AI 芯片定义并设联合实验室。", "founded": "未披露", "scale": "未披露", "website": "https://www.modelbest.cn", "ai_summary": "一句话：主打能在手机和设备本地跑的小模型 MiniCPM 的公司，2026 年底和 3D 视觉芯片公司芯明绑定，做「能看懂三维空间的端侧大脑」。", "categories": ["端侧大模型", "MiniCPM", "具身智能", "VLA", "端侧智能"], "enabled": true},
   {"id": "w-com-shigan", "type": "company", "name": "实感智能（深圳实感智能科技）", "keywords": ["实感智能", "三维空间物理 AI", "3D 体感", "骨架点识别", "物理 AI 芯片", "体感游戏机"], "region": "国内", "products": "3D 体感游戏机（北美）/ 3D 体感学娱机（国内，规划 2027 年上市）；具身智能感知模组（在研）；自研物理 AI 芯片；光学模组 + SDK/云平台", "intro": "2026 年成立于深圳，创始人兼董事长王行（清华大学电子工程系博士，称有 15 年 3D 视觉与空间 AI 经验）。2026-12-21 披露获芯天下技术股份有限公司领投 3000 万元天使轮，资金用于第一代产品海内外销售、营销体系与研发迭代。技术路线为「光学模组—自研芯片—算法矩阵—SDK 与云平台」四层全栈，端侧实时输出全身 20 个骨架点。", "founded": "2026", "scale": "约 3000 万元天使轮（2026-12）", "website": "未披露", "ai_summary": "一句话：做「能看懂人三维动作」的自研芯片和体感设备的初创公司，2027 年想在国内卖体感学娱机、在北美卖体感游戏机。", "categories": ["3D 视觉", "体感交互", "端侧芯片", "物理 AI", "消费电子"], "enabled": true},
-  {"id": "w-com-ntumars", "type": "company", "name": "NTU MARS Lab（南洋理工大学）", "keywords": ["NTU MARS", "Humanoid World", "人形机器人基准", "3DGS 场景", "LiDAR 场景", "Sim2Real"], "region": "海外", "products": "Humanoid World 人形机器人基准（50 个真实室内场景、1,000 个物理校验资产、100 项任务）；项目页 humanoidworld.github.io；代码 github.com/NTUMARS/HumanoidWorld", "intro": "南洋理工大学（NTU）MARS Lab，2026-12 与 Sharpa 等合作发布 Humanoid World 基准：用 Hesai Kosmo One 采集 LiDAR 与图像构建 50 个真实室内场景，以 3DGS 还原外观、Newton 引擎提供物理资产，评测人形机器人 VLA 的真机成功率与 Sim2Real 迁移。", "founded": "未披露", "scale": "学术实验室", "website": "https://humanoidworld.github.io/", "ai_summary": "一句话：新加坡南洋理工大学做具身智能的实验室，2026 年底用真房间扫描 + 物理资产搭了个人形机器人「考场」，把真机成功率晒出来。", "categories": ["人形机器人", "基准评测", "3DGS", "Sim2Real", "具身智能"], "enabled": true}
+  {"id": "w-com-ntumars", "type": "company", "name": "NTU MARS Lab（南洋理工大学）", "keywords": ["NTU MARS", "Humanoid World", "人形机器人基准", "3DGS 场景", "LiDAR 场景", "Sim2Real"], "region": "海外", "products": "Humanoid World 人形机器人基准（50 个真实室内场景、1,000 个物理校验资产、100 项任务）；项目页 humanoidworld.github.io；代码 github.com/NTUMARS/HumanoidWorld", "intro": "南洋理工大学（NTU）MARS Lab，2026-12 与 Sharpa 等合作发布 Humanoid World 基准：用 Hesai Kosmo One 采集 LiDAR 与图像构建 50 个真实室内场景，以 3DGS 还原外观、Newton 引擎提供物理资产，评测人形机器人 VLA 的真机成功率与 Sim2Real 迁移。", "founded": "未披露", "scale": "学术实验室", "website": "https://humanoidworld.github.io/", "ai_summary": "一句话：新加坡南洋理工大学做具身智能的实验室，2026 年底用真房间扫描 + 物理资产搭了个人形机器人「考场」，把真机成功率晒出来。", "categories": ["人形机器人", "基准评测", "3DGS", "Sim2Real", "具身智能"], "enabled": true},
+  {"id": "w-com-hecfuturelab", "type": "company", "name": "东阳光北京未来实验室（HEC Future Lab）", "keywords": ["东阳光", "HEC Future Lab", "东阳光未来实验室", "Xapture Studio 01", "XS01", "DexHOI", "SilHand", "400Hz 手部采集", "手部重建", "光谷东智", "灵巧操作数据"], "region": "国内", "products": "400Hz 多相机裸手人手-物体交互采集平台 Xapture Studio 01（XS01，8 相机）；高频交互数据集 DexHOI（272 段序列、约 1100 万帧）；多视角手部三维重建算法 SilHand（ICLR 2027）", "intro": "广东东阳光科技控股（600673）体系内、由光谷东智控股的研发平台（东阳光未来实验室科技（北京）有限公司 2026-07 成立），2026-12-22 发布 400Hz 裸手多相机采集平台 XS01、数据集 DexHOI 与重建算法 SilHand，补齐灵巧操作的高频示范数据与毫米级手部重建。", "founded": "2026-07", "scale": "上市公司东阳光旗下全资研发平台（注册资本 1 亿元）", "website": "https://www.futurelab.hec.cn", "ai_summary": "一句话：东阳光旗下的机器人数据实验室，让人不戴手套、不贴标记点，用 8 台相机每秒拍 400 次手在转笔、抛球、拧螺母时的动作，再用只靠合成数据练出来的算法把每根手指还原到误差两三毫米，并放出了约 1100 万帧的「教材」。", "categories": ["具身智能", "具身数据", "数据集", "三维重建"], "enabled": true}
 ];
